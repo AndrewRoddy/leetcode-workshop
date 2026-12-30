@@ -1,0 +1,8 @@
+[package]
+name = "gen-parentheses"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "gen-parentheses"
+path = "main.rs"

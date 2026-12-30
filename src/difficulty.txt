@@ -5,10 +5,20 @@
 
 3674 Minimum Operations to Equalize Array
 1304 Find N Unique Integers Sum up to Zero
+21 Merge Two Sorted Lists
 9 Palindrome Number
 1 Two Sum
+35 Search Insert Position
+14 Longest Common Prefix
+20 Valid Parentheses
 13 Roman to Integer
 1317 Convert Integer to the Sum of Two No-Zero Integers
 3675 Minimum Operations to Transform String
+46 Permutations
+22 Generate Parentheses
+39 Combination Sum
+12 Integer to Roman
+24 Swap Nodes in Pairs
+36 Valid Sudoku
 7 Reverse Integer
 2327 Number of People Aware of a Secret

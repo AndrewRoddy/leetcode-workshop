@@ -1,0 +1,8 @@
+[package]
+name = "valid-sudoku"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "valid-sudoku"
+path = "main.rs"
