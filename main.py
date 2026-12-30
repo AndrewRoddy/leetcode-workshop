@@ -142,9 +142,14 @@ def run_tests(questions):
                 print("\n".join("          " + line for line in output.splitlines()[-15:]))
 
 
-def is_passing(question):
-    statuses = [result["status"] for result in question["results"].values()]
-    return bool(statuses) and all(status == "pass" for status in statuses)
+def language_scores(questions):
+    """Lines like 'C++: 8 of 9 passing', counting only questions that have that language"""
+    scores = []
+    for language, (name, *_) in LANGUAGES.items():
+        statuses = [q["results"][language]["status"] for q in questions if language in q["results"]]
+        if statuses:
+            scores.append(f"{name}: {statuses.count('pass')} of {len(statuses)} passing")
+    return scores
 
 
 def build_page(questions, time):
@@ -164,15 +169,14 @@ def build_page(questions, time):
             f'<td class="result">{marks[q["results"][language]["status"]] if language in q["results"] else ""}</td>'
             for language in used
         )
-        failing = any(result["status"] == "fail" for result in q["results"].values())
         rows.append(
-            f'            <tr{" class=\"failing\"" if failing else ""}><td class="number">{q["number"]}</td>'
+            f'            <tr><td class="number">{q["number"]}</td>'
             f'<td>{title}</td><td>{q["difficulty"]}</td>{cells}</tr>'
         )
 
     template = Template((SRC / "template.html").read_text(encoding="utf-8"))
     return template.substitute(
-        heading=f"{sum(map(is_passing, questions))} of {len(questions)} questions passing",
+        scores="".join(f"<li>{score}</li>" for score in language_scores(questions)),
         time=f"{time:%B} {time.day}, {time.year} at {time:%H:%M}",
         columns="".join(f'<th class="result">{LANGUAGES[language][0]}</th>' for language in used),
         rows="\n".join(rows),
@@ -189,7 +193,7 @@ def main():
     page = SRC / "index.html"
     page.write_text(build_page(questions, time), encoding="utf-8")
 
-    print(f"\n{sum(map(is_passing, questions))} of {len(questions)} questions passing")
+    print("\n" + "\n".join(language_scores(questions)))
     print(f"Saved to {page}")
     if "--no-open" not in sys.argv:
         webbrowser.open(page.as_uri())

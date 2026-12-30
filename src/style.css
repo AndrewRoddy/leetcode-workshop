@@ -5,7 +5,6 @@
     --line: light-dark(#dfe2e6, #30353c);
     --pass: light-dark(#18794e, #4cc38a);
     --fail: light-dark(#c62a2f, #ff7b80);
-    --fail-bg: light-dark(#fdeeee, #3a1c1f);
 }
 
 body {
@@ -19,6 +18,7 @@ body {
 
 h1 { margin: 0; font-size: 28px; }
 p { margin: 4px 0 28px; color: var(--muted); }
+.scores { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 18px; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -29,7 +29,6 @@ th { color: var(--muted); font-size: 14px; font-weight: 600; }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
 
-tr.failing { background: var(--fail-bg); }
 .pass, .fail { font-size: 20px; font-weight: 700; line-height: 1; }
 .pass { color: var(--pass); }
 .fail { color: var(--fail); }
