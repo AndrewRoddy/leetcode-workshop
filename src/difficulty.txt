@@ -5,7 +5,10 @@
 
 3674 Minimum Operations to Equalize Array
 1304 Find N Unique Integers Sum up to Zero
+94 Binary Tree Inorder Traversal
+144 Binary Tree Preorder Traversal
 21 Merge Two Sorted Lists
+100 Same Tree
 9 Palindrome Number
 1 Two Sum
 35 Search Insert Position
@@ -17,8 +20,15 @@
 46 Permutations
 22 Generate Parentheses
 39 Combination Sum
+77 Combinations
+102 Binary Tree Level Order Traversal
 12 Integer to Roman
+122 Best Time to Buy and Sell Stock II
 24 Swap Nodes in Pairs
+129 Sum Root to Leaf Numbers
+64 Minimum Path Sum
+62 Unique Paths
+133 Clone Graph
 36 Valid Sudoku
 7 Reverse Integer
 2327 Number of People Aware of a Secret

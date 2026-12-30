@@ -1,0 +1,8 @@
+[package]
+name = "min-path-sum"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "min-path-sum"
+path = "main.rs"

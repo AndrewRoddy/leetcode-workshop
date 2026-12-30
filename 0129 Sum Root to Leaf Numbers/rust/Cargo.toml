@@ -1,0 +1,8 @@
+[package]
+name = "root-to-leaf-sum"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "root-to-leaf-sum"
+path = "main.rs"

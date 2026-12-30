@@ -1,0 +1,8 @@
+[package]
+name = "stock-2"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "stock-2"
+path = "main.rs"
