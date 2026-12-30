@@ -1,0 +1,8 @@
+[package]
+name = "town-judge"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "town-judge"
+path = "main.rs"

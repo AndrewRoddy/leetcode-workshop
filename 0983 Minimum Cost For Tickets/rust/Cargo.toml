@@ -1,0 +1,8 @@
+[package]
+name = "ticket-costs"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ticket-costs"
+path = "main.rs"

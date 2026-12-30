@@ -1,0 +1,8 @@
+[package]
+name = "partition-max-sum"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "partition-max-sum"
+path = "main.rs"

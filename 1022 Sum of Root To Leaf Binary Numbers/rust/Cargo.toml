@@ -1,0 +1,8 @@
+[package]
+name = "root-to-leaf-binary"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "root-to-leaf-binary"
+path = "main.rs"

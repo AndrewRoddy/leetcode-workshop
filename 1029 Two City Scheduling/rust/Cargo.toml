@@ -1,0 +1,8 @@
+[package]
+name = "two-city"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "two-city"
+path = "main.rs"
