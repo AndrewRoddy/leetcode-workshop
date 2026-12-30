@@ -1,0 +1,20 @@
+from main import Solution
+
+
+def in_order(groups):
+    """The answer can be in any order, inside and out, so sort before comparing"""
+    return sorted(sorted(group) for group in groups)
+
+
+def test_examples():
+    test = Solution()
+    assert in_order(test.combinationSum3(3, 7)) == in_order([[1, 2, 4]])
+    assert in_order(test.combinationSum3(3, 9)) == in_order([[1, 2, 6], [1, 3, 5], [2, 3, 4]])
+    assert in_order(test.combinationSum3(4, 1)) == in_order([])
+
+
+def test_edges():
+    test = Solution()
+    assert in_order(test.combinationSum3(9, 45)) == in_order([[1, 2, 3, 4, 5, 6, 7, 8, 9]])  # Uses every number
+    assert in_order(test.combinationSum3(2, 18)) == in_order([])  # Can't use 9 twice
+    assert in_order(test.combinationSum3(2, 17)) == in_order([[8, 9]])

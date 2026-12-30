@@ -1,0 +1,8 @@
+[package]
+name = "array-intersection"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "array-intersection"
+path = "main.rs"

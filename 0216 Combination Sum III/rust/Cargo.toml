@@ -1,0 +1,8 @@
+[package]
+name = "combination-sum-3"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "combination-sum-3"
+path = "main.rs"

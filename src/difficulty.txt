@@ -9,7 +9,10 @@
 144 Binary Tree Preorder Traversal
 21 Merge Two Sorted Lists
 100 Same Tree
+283 Move Zeroes
 9 Palindrome Number
+350 Intersection of Two Arrays II
+234 Palindrome Linked List
 1 Two Sum
 35 Search Insert Position
 14 Longest Common Prefix
@@ -19,16 +22,23 @@
 3675 Minimum Operations to Transform String
 46 Permutations
 22 Generate Parentheses
+230 Kth Smallest Element in a BST
 39 Combination Sum
 77 Combinations
+216 Combination Sum III
 102 Binary Tree Level Order Traversal
 12 Integer to Roman
 122 Best Time to Buy and Sell Stock II
+199 Binary Tree Right Side View
 24 Swap Nodes in Pairs
 129 Sum Root to Leaf Numbers
+208 Implement Trie (Prefix Tree)
 64 Minimum Path Sum
 62 Unique Paths
 133 Clone Graph
+148 Sort List
 36 Valid Sudoku
+323 Number of Connected Components in an Undirected Graph
+287 Find the Duplicate Number
 7 Reverse Integer
 2327 Number of People Aware of a Secret

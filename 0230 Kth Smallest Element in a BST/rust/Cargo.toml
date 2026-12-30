@@ -1,0 +1,8 @@
+[package]
+name = "kth-smallest-bst"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "kth-smallest-bst"
+path = "main.rs"

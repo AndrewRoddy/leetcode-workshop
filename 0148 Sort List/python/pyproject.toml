@@ -1,0 +1,17 @@
+[project]
+name = "sort-list"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Andrew Roddy", email = "133283723+AndrewRoddy@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+python_files = ["tests.py"]
