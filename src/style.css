@@ -1,0 +1,36 @@
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2328, #e6e8eb);
+    --muted: light-dark(#5f6670, #9aa2ad);
+    --line: light-dark(#dfe2e6, #30353c);
+    --pass: light-dark(#18794e, #4cc38a);
+    --fail: light-dark(#c62a2f, #ff7b80);
+    --fail-bg: light-dark(#fdeeee, #3a1c1f);
+}
+
+body {
+    max-width: 800px;
+    margin: 48px auto;
+    padding: 0 20px;
+    background: light-dark(#ffffff, #16181c);
+    color: var(--text);
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+h1 { margin: 0; font-size: 28px; }
+p { margin: 4px 0 28px; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-size: 14px; font-weight: 600; }
+.number { color: var(--muted); font-variant-numeric: tabular-nums; }
+.result { width: 80px; text-align: center; }
+
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+
+tr.failing { background: var(--fail-bg); }
+.pass, .fail { font-size: 20px; font-weight: 700; line-height: 1; }
+.pass { color: var(--pass); }
+.fail { color: var(--fail); }
+.untested { color: var(--muted); font-size: 14px; }

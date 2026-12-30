@@ -9,3 +9,7 @@
  - Inside is a folder per language, e.g. `0001 Two Sum/cpp/main.cpp`
  - Solutions are updated in place, older attempts are in the git history
  - `INFO.md` has the question, link, difficulty and topics
+
+**Running the tests**
+ - `uv run main.py` tests every question and opens the results in the browser
+ - `src/difficulty.txt` sets the order, so add new questions there

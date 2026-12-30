@@ -1,0 +1,14 @@
+# Every question from easiest to hardest. main.py shows them in this order.
+# Only the number matters, the name is just there to make it readable.
+# A question that isn't listed goes after the last one with the same
+# Easy/Medium/Hard label from its INFO.md.
+
+3674 Minimum Operations to Equalize Array
+1304 Find N Unique Integers Sum up to Zero
+9 Palindrome Number
+1 Two Sum
+13 Roman to Integer
+1317 Convert Integer to the Sum of Two No-Zero Integers
+3675 Minimum Operations to Transform String
+7 Reverse Integer
+2327 Number of People Aware of a Secret

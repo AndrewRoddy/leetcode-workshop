@@ -1,2 +1,6 @@
 *.exe
 .vscode
+__pycache__/
+.pytest_cache/
+src/index.html
+src/results.json
