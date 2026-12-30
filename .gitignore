@@ -7,3 +7,4 @@ src/results.json
 target/
 bin/
 obj/
+node_modules/

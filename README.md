@@ -12,5 +12,5 @@
 
 **Running the tests**
  - `uv run main.py` tests every question and opens the results in the browser
- - Add `--cpp`, `--python`, `--rust` or `--dotnet` to only run that language
+ - Add `--cpp`, `--python`, `--rust`, `--dotnet` or `--typescript` to only run that language
  - `src/difficulty.txt` sets the order, so add new questions there

@@ -33,6 +33,7 @@ COMPILE_SECONDS = 60
 CPP_SECONDS = 10
 PYTHON_SECONDS = 60  # Longer because uv may need to set up the environment
 RUST_SECONDS = 60  # Includes compiling
+TYPESCRIPT_SECONDS = 10
 DOTNET_SECONDS = 120  # Includes compiling, and downloading xunit the first time
 
 
@@ -92,12 +93,20 @@ def test_dotnet(folder):
     return code == 0, output
 
 
+def test_typescript(folder):
+    # Same as npm test. Node runs TypeScript directly, so this works without npm install
+    command = ["node", "--disable-warning=ExperimentalWarning", "--test", "tests.ts"]
+    code, output = run(command, folder, TYPESCRIPT_SECONDS)
+    return code == 0, output
+
+
 # To add a language: folder name -> (name on the page, solution file, test file, how to test it)
 LANGUAGES = {
     "cpp": ("C++", "main.cpp", "tests.cpp", test_cpp),
     "python": ("Python", "main.py", "tests.py", test_python),
     "rust": ("Rust", "main.rs", "tests.rs", test_rust),
     "dotnet": ("C#", "main.cs", "tests.cs", test_dotnet),
+    "typescript": ("TypeScript", "main.ts", "tests.ts", test_typescript),
 }
 
 
