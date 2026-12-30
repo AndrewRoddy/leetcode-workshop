@@ -1,0 +1,8 @@
+[package]
+name = "two-bst-elements"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "two-bst-elements"
+path = "main.rs"

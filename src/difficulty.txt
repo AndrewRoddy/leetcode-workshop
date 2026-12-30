@@ -35,13 +35,16 @@
 3675 Minimum Operations to Transform String
 1038 Binary Search Tree to Greater Sum Tree
 797 All Paths From Source to Target
+1079 Letter Tile Possibilities
 46 Permutations
 763 Partition Labels
 366 Find Leaves of Binary Tree
+1305 All Elements in Two Binary Search Trees
 22 Generate Parentheses
 1043 Partition Array for Maximum Sum
 230 Kth Smallest Element in a BST
 39 Combination Sum
+1325 Delete Leaves With a Given Value
 841 Keys and Rooms
 784 Letter Case Permutation
 77 Combinations
@@ -59,6 +62,7 @@
 122 Best Time to Buy and Sell Stock II
 802 Find Eventual Safe States
 199 Binary Tree Right Side View
+1249 Minimum Remove to Make Valid Parentheses
 547 Number of Provinces
 712 Minimum ASCII Delete Sum for Two Strings
 606 Construct String from Binary Tree
@@ -66,14 +70,20 @@
 725 Split Linked List in Parts
 24 Swap Nodes in Pairs
 129 Sum Root to Leaf Numbers
+1306 Jump Game III
+1254 Number of Closed Islands
 208 Implement Trie (Prefix Tree)
 973 K Closest Points to Origin
 503 Next Greater Element II
+1338 Reduce Array Size to The Half
 64 Minimum Path Sum
 1029 Two City Scheduling
 529 Minesweeper
 684 Redundant Connection
+1324 Print Words Vertically
 863 All Nodes Distance K in Binary Tree
+1227 Airplane Seat Assignment Probability
+1319 Number of Operations to Make Network Connected
 62 Unique Paths
 983 Minimum Cost For Tickets
 609 Find Duplicate File in System

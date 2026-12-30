@@ -1,0 +1,8 @@
+[package]
+name = "letter-tiles"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "letter-tiles"
+path = "main.rs"
