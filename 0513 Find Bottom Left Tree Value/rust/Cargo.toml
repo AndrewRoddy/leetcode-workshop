@@ -1,0 +1,8 @@
+[package]
+name = "bottom-left"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "bottom-left"
+path = "main.rs"

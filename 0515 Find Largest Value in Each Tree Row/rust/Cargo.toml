@@ -1,0 +1,8 @@
+[package]
+name = "largest-in-rows"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "largest-in-rows"
+path = "main.rs"

@@ -1,0 +1,8 @@
+[package]
+name = "kth-in-matrix"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "kth-in-matrix"
+path = "main.rs"

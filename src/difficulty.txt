@@ -15,30 +15,40 @@
 234 Palindrome Linked List
 1 Two Sum
 35 Search Insert Position
+392 Is Subsequence
 14 Longest Common Prefix
 20 Valid Parentheses
 13 Roman to Integer
 1317 Convert Integer to the Sum of Two No-Zero Integers
 3675 Minimum Operations to Transform String
 46 Permutations
+366 Find Leaves of Binary Tree
 22 Generate Parentheses
 230 Kth Smallest Element in a BST
 39 Combination Sum
 77 Combinations
+406 Queue Reconstruction by Height
 216 Combination Sum III
 102 Binary Tree Level Order Traversal
+513 Find Bottom Left Tree Value
 12 Integer to Roman
 122 Best Time to Buy and Sell Stock II
 199 Binary Tree Right Side View
 24 Swap Nodes in Pairs
 129 Sum Root to Leaf Numbers
 208 Implement Trie (Prefix Tree)
+503 Next Greater Element II
 64 Minimum Path Sum
+529 Minesweeper
 62 Unique Paths
 133 Clone Graph
+515 Find Largest Value in Each Tree Row
 148 Sort List
 36 Valid Sudoku
+378 Kth Smallest Element in a Sorted Matrix
 323 Number of Connected Components in an Undirected Graph
 287 Find the Duplicate Number
+413 Arithmetic Slices
+399 Evaluate Division
 7 Reverse Integer
 2327 Number of People Aware of a Secret

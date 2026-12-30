@@ -1,0 +1,8 @@
+[package]
+name = "is-subsequence"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "is-subsequence"
+path = "main.rs"
