@@ -1,0 +1,8 @@
+[package]
+name = "ascii-delete-sum"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ascii-delete-sum"
+path = "main.rs"

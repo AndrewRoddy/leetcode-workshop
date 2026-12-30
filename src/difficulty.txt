@@ -5,15 +5,18 @@
 
 3674 Minimum Operations to Equalize Array
 1304 Find N Unique Integers Sum up to Zero
+700 Search in a Binary Search Tree
 94 Binary Tree Inorder Traversal
 144 Binary Tree Preorder Traversal
 637 Average of Levels in Binary Tree
 559 Maximum Depth of N-ary Tree
 21 Merge Two Sorted Lists
 100 Same Tree
+706 Design HashMap
 543 Diameter of Binary Tree
 566 Reshape the Matrix
 283 Move Zeroes
+653 Two Sum IV - Input is a BST
 9 Palindrome Number
 350 Intersection of Two Arrays II
 234 Palindrome Linked List
@@ -26,27 +29,34 @@
 1317 Convert Integer to the Sum of Two No-Zero Integers
 3675 Minimum Operations to Transform String
 46 Permutations
+763 Partition Labels
 366 Find Leaves of Binary Tree
 22 Generate Parentheses
 230 Kth Smallest Element in a BST
 39 Combination Sum
 77 Combinations
 406 Queue Reconstruction by Height
+695 Max Area of Island
 216 Combination Sum III
 102 Binary Tree Level Order Traversal
+701 Insert into a Binary Search Tree
+714 Best Time to Buy and Sell Stock with Transaction Fee
 513 Find Bottom Left Tree Value
 538 Convert BST to Greater Tree
 12 Integer to Roman
 122 Best Time to Buy and Sell Stock II
 199 Binary Tree Right Side View
 547 Number of Provinces
+712 Minimum ASCII Delete Sum for Two Strings
 606 Construct String from Binary Tree
+725 Split Linked List in Parts
 24 Swap Nodes in Pairs
 129 Sum Root to Leaf Numbers
 208 Implement Trie (Prefix Tree)
 503 Next Greater Element II
 64 Minimum Path Sum
 529 Minesweeper
+684 Redundant Connection
 62 Unique Paths
 609 Find Duplicate File in System
 592 Fraction Addition and Subtraction

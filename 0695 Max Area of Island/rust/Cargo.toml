@@ -1,0 +1,8 @@
+[package]
+name = "max-island"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "max-island"
+path = "main.rs"

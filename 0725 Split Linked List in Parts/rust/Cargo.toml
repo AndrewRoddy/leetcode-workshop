@@ -1,0 +1,8 @@
+[package]
+name = "split-list"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "split-list"
+path = "main.rs"
