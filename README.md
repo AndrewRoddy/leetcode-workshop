@@ -14,3 +14,18 @@
  - `uv run main.py` tests every question and opens the results in the browser
  - Add `--cpp`, `--python`, `--rust`, `--dotnet` or `--typescript` to only run that language
  - `src/difficulty.txt` sets the order, so add new questions there
+
+**Running one question**
+
+Run these inside the language's folder, e.g. `0001 Two Sum/python`
+
+| Language | Run your code | Run the tests |
+| --- | --- | --- |
+| C++ | `g++ -std=c++20 main.cpp -o main.exe; ./main.exe` | `g++ -std=c++20 tests.cpp -o tests.exe; ./tests.exe` |
+| Python | `uv run main.py` | `uv run pytest` |
+| Rust | `cargo run` | `cargo test` |
+| C# | `dotnet run` | `dotnet test` |
+| TypeScript | `npm start` | `npm test` |
+
+ - `0001 Two Sum/cpp` only has tests, because its `main.cpp` has no `main()`
+ - For TypeScript, `npm run typecheck` finds type mistakes, which the tests don't. Run `npm install` once first
