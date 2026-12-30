@@ -12,7 +12,10 @@
 
 **Running the tests**
  - `uv run main.py` tests every question and opens the results in the browser
+ - It also updates `PROGRESS.md`, a plain text version of the results, when every question is run in every language
  - Add `--cpp`, `--python`, `--rust`, `--dotnet` or `--typescript` to only run that language
+ - Add `--q 10` to only run the 10 easiest questions, or any other number
+ - `uv run main.py --random` just prints a random language, without running anything
  - `src/difficulty.txt` sets the order, so add new questions there
 
 **Running one question**

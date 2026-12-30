@@ -1,10 +1,40 @@
-*.exe
-.vscode
-__pycache__/
-.pytest_cache/
+# Results page, made by main.py
 src/index.html
 src/results.json
+
+# C++
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+*.stackdump
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rust
 target/
+
+# C#
 bin/
 obj/
+TestResults/
+*.user
+
+# TypeScript
 node_modules/
+npm-debug.log*
+*.tsbuildinfo
+
+# Editors and operating systems
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

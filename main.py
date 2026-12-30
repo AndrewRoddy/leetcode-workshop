@@ -2,14 +2,18 @@
 
     uv run main.py             run everything and open the page
     uv run main.py --rust      only run one language, also --cpp and --python
+    uv run main.py --q 10      only run the 10 easiest questions, or any other number
     uv run main.py --no-open   run without opening the page
+    uv run main.py --random    just print a random language, without running anything
 
-Flags can be combined, like --cpp --rust --no-open
+Flags can be combined, like --cpp --rust --q 10 --no-open
+Running every question in every language also updates PROGRESS.md
 """
 
 import argparse
 import json
 import os
+import random
 import re
 import signal
 import subprocess
@@ -108,6 +112,9 @@ LANGUAGES = {
     "dotnet": ("C#", "main.cs", "tests.cs", test_dotnet),
     "typescript": ("TypeScript", "main.ts", "tests.ts", test_typescript),
 }
+
+# Column names in PROGRESS.md, for languages with a long name
+SHORT_NAMES = {"python": "Py", "rust": "Ru", "typescript": "TS"}
 
 
 def find_questions():
@@ -234,6 +241,32 @@ def build_page(questions, time):
     )
 
 
+def build_progress(questions, time):
+    """The same results as the page, as a table that lines up when read as plain text"""
+    marks = {"pass": "✓", "fail": "✗", "untested": "-"}
+    used = [language for language in LANGUAGES if any(language in q["results"] for q in questions)]
+
+    table = [["#", *(SHORT_NAMES.get(language, LANGUAGES[language][0]) for language in used)]]
+    for q in questions:
+        results = [marks[q["results"][language]["status"]] if language in q["results"] else "" for language in used]
+        table.append([str(q["number"]), *results])
+
+    widths = [max(3, *(len(cell) for cell in column)) for column in zip(*table)]
+    table.insert(1, ["-" * width for width in widths])
+    lines = ["| " + " | ".join(cell.ljust(width) for cell, width in zip(row, widths)) + " |" for row in table]
+
+    scores = "\n".join(f"- {score}" for score in language_scores(questions))
+    date = f"{time:%B} {time.day}, {time.year}"
+    return f"# Leetcode Workshop\n\n{scores}\n\nEasiest first. Last run {date}.\n\n" + "\n".join(lines) + "\n"
+
+
+def question_count(text):
+    """Only accepts whole numbers from 1 up, argparse shows the message for anything else"""
+    if not text.isdecimal() or int(text) == 0:
+        raise argparse.ArgumentTypeError(f"{text!r} should be a whole number, 1 or more")
+    return int(text)
+
+
 def read_flags():
     """Every language in LANGUAGES gets its own flag, and using none of them means all of them"""
     parser = argparse.ArgumentParser(
@@ -243,14 +276,23 @@ def read_flags():
     for language, (name, *_) in LANGUAGES.items():
         parser.add_argument(f"--{language}", action="append_const", dest="languages", const=language,
                             help=f"only run {name}, can be combined with other languages")
+    parser.add_argument("--q", type=question_count, metavar="N",
+                        help="only run the N easiest questions, following src/difficulty.txt")
     parser.add_argument("--no-open", action="store_true", help="don't open the page")
+    parser.add_argument("--random", action="store_true",
+                        help="just print a random language, without running anything")
     flags = parser.parse_args()
-    return flags.languages or list(LANGUAGES), not flags.no_open
+    return flags.languages or list(LANGUAGES), flags.q, not flags.no_open, flags.random
 
 
 def main():
-    languages, open_page = read_flags()
-    questions = find_questions()
+    languages, count, open_page, pick_random = read_flags()
+    if pick_random:
+        print(LANGUAGES[random.choice(languages)][0])
+        return
+
+    every_question = find_questions()
+    questions = every_question[:count]  # Easiest first, and a count of None keeps them all
     run_tests(questions, languages)
 
     time = datetime.now()
@@ -260,6 +302,11 @@ def main():
     page.write_text(build_page(questions, time), encoding="utf-8")
 
     print(f"\nSaved to {page}")
+    # Otherwise the languages and questions that didn't run would disappear from it
+    if set(languages) == set(LANGUAGES) and len(questions) == len(every_question):
+        progress = ROOT / "PROGRESS.md"
+        progress.write_text(build_progress(questions, time), encoding="utf-8")
+        print(f"Saved to {progress}")
     if open_page:
         webbrowser.open(page.as_uri())
 
