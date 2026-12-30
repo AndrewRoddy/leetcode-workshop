@@ -1,0 +1,8 @@
+[package]
+name = "provinces"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "provinces"
+path = "main.rs"

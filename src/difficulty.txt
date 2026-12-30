@@ -7,8 +7,12 @@
 1304 Find N Unique Integers Sum up to Zero
 94 Binary Tree Inorder Traversal
 144 Binary Tree Preorder Traversal
+637 Average of Levels in Binary Tree
+559 Maximum Depth of N-ary Tree
 21 Merge Two Sorted Lists
 100 Same Tree
+543 Diameter of Binary Tree
+566 Reshape the Matrix
 283 Move Zeroes
 9 Palindrome Number
 350 Intersection of Two Arrays II
@@ -31,9 +35,12 @@
 216 Combination Sum III
 102 Binary Tree Level Order Traversal
 513 Find Bottom Left Tree Value
+538 Convert BST to Greater Tree
 12 Integer to Roman
 122 Best Time to Buy and Sell Stock II
 199 Binary Tree Right Side View
+547 Number of Provinces
+606 Construct String from Binary Tree
 24 Swap Nodes in Pairs
 129 Sum Root to Leaf Numbers
 208 Implement Trie (Prefix Tree)
@@ -41,10 +48,13 @@
 64 Minimum Path Sum
 529 Minesweeper
 62 Unique Paths
+609 Find Duplicate File in System
+592 Fraction Addition and Subtraction
 133 Clone Graph
 515 Find Largest Value in Each Tree Row
 148 Sort List
 36 Valid Sudoku
+641 Design Circular Deque
 378 Kth Smallest Element in a Sorted Matrix
 323 Number of Connected Components in an Undirected Graph
 287 Find the Duplicate Number

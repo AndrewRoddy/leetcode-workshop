@@ -1,0 +1,8 @@
+[package]
+name = "greater-tree"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "greater-tree"
+path = "main.rs"
