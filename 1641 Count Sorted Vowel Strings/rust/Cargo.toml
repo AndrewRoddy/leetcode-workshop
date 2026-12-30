@@ -1,0 +1,8 @@
+[package]
+name = "vowel-strings"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "vowel-strings"
+path = "main.rs"

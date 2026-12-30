@@ -6,7 +6,9 @@
 3674 Minimum Operations to Equalize Array
 1304 Find N Unique Integers Sum up to Zero
 700 Search in a Binary Search Tree
+1656 Design an Ordered Stream
 94 Binary Tree Inorder Traversal
+1351 Count Negative Numbers in a Sorted Matrix
 144 Binary Tree Preorder Traversal
 1022 Sum of Root To Leaf Binary Numbers
 637 Average of Levels in Binary Tree
@@ -34,6 +36,8 @@
 1317 Convert Integer to the Sum of Two No-Zero Integers
 3675 Minimum Operations to Transform String
 1038 Binary Search Tree to Greater Sum Tree
+1415 The k-th Lexicographical String of All Happy Strings of Length n
+1382 Balance a Binary Search Tree
 797 All Paths From Source to Target
 1079 Letter Tile Possibilities
 46 Permutations
@@ -41,6 +45,8 @@
 366 Find Leaves of Binary Tree
 1305 All Elements in Two Binary Search Trees
 22 Generate Parentheses
+1641 Count Sorted Vowel Strings
+1472 Design Browser History
 1043 Partition Array for Maximum Sum
 230 Kth Smallest Element in a BST
 39 Combination Sum
@@ -49,6 +55,7 @@
 784 Letter Case Permutation
 77 Combinations
 406 Queue Reconstruction by Height
+1396 Design Underground System
 921 Minimum Add to Make Parentheses Valid
 695 Max Area of Island
 216 Combination Sum III
@@ -61,8 +68,10 @@
 12 Integer to Roman
 122 Best Time to Buy and Sell Stock II
 802 Find Eventual Safe States
+1387 Sort Integers by The Power Value
 199 Binary Tree Right Side View
 1249 Minimum Remove to Make Valid Parentheses
+1433 Check If a String Can Break Another String
 547 Number of Provinces
 712 Minimum ASCII Delete Sum for Two Strings
 606 Construct String from Binary Tree
@@ -82,6 +91,7 @@
 684 Redundant Connection
 1324 Print Words Vertically
 863 All Nodes Distance K in Binary Tree
+1664 Ways to Make a Fair Array
 1227 Airplane Seat Assignment Probability
 1319 Number of Operations to Make Network Connected
 62 Unique Paths
