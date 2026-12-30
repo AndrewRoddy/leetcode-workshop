@@ -1,0 +1,8 @@
+[package]
+name = "powers-of-three"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "powers-of-three"
+path = "main.rs"

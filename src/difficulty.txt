@@ -46,10 +46,12 @@
 1305 All Elements in Two Binary Search Trees
 22 Generate Parentheses
 1641 Count Sorted Vowel Strings
+1780 Check if Number is a Sum of Powers of Three
 1472 Design Browser History
 1043 Partition Array for Maximum Sum
 230 Kth Smallest Element in a BST
 39 Combination Sum
+1833 Maximum Ice Cream Bars
 1325 Delete Leaves With a Given Value
 841 Keys and Rooms
 784 Letter Case Permutation
@@ -82,12 +84,15 @@
 1306 Jump Game III
 1254 Number of Closed Islands
 208 Implement Trie (Prefix Tree)
+1899 Merge Triplets to Form Target Triplet
 973 K Closest Points to Origin
 503 Next Greater Element II
 1338 Reduce Array Size to The Half
+2043 Simple Bank System
 64 Minimum Path Sum
 1029 Two City Scheduling
 529 Minesweeper
+1753 Maximum Score From Removing Stones
 684 Redundant Connection
 1324 Print Words Vertically
 863 All Nodes Distance K in Binary Tree
