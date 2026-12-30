@@ -46,6 +46,8 @@ public:
 // END 
 ////////////////////////
 
+#ifndef TESTING // Skipped when tests.cpp includes this file
+
 bool isZero(std::vector<int> vec) {
     int total = 0;
     for (int i=0; i<vec.size(); ++i) {
@@ -66,3 +68,4 @@ int main() {
 
     std::cout << std::endl << "All tests passed!" << std::endl << std::endl;
 }
+#endif

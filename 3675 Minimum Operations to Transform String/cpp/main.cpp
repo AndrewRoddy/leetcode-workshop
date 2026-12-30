@@ -49,6 +49,8 @@ public:
 // END 
 ////////////////////////
 
+#ifndef TESTING // Skipped when tests.cpp includes this file
+
 int main() {
     Solution test;
     assert(test.minOperations("yz") == 2);
@@ -58,3 +60,4 @@ int main() {
     assert(test.minOperations("z") == 1);
     std::cout << "All tests passed!" << std::endl;
 }
+#endif

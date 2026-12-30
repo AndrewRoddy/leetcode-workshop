@@ -70,6 +70,8 @@ public:
 //////////// END 
 ////////////////////////
 
+#ifndef TESTING // Skipped when tests.cpp includes this file
+
 int main() {
     Solution sol;
     std::cout << "123 : " << std::endl;
@@ -84,3 +86,4 @@ int main() {
     std::cout << "-2147483648 : " << std::endl;
     std::cout << sol.reverse(-2147483648) << std::endl;
 }
+#endif

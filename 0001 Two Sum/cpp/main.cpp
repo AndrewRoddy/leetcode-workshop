@@ -1,3 +1,7 @@
+#include <vector>
+
+using std::vector;
+
 // Runtime | 49ms   | Beats 36.96%
 // Memory  | 13.02MB | Beats 53.92%
 

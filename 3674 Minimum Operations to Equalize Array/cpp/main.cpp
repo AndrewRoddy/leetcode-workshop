@@ -30,6 +30,8 @@ public:
 // END 
 ////////////////////////
 
+#ifndef TESTING // Skipped when tests.cpp includes this file
+
 int main() {
     Solution test;
     std::vector<int> vec1 = {1,2};
@@ -38,3 +40,4 @@ int main() {
     assert(test.minOperations(vec2) == 0);
     std::cout << std::endl << "All tests passed!" << std::endl << std::endl;
 }
+#endif

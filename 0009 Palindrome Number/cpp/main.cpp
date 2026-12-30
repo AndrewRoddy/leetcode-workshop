@@ -40,9 +40,12 @@ public:
 // END 
 ////////////////////////
 
+#ifndef TESTING // Skipped when tests.cpp includes this file
+
 int main() {
     Solution sol;
     assert(sol.isPalindrome(121)  == true);
     assert(sol.isPalindrome(-121) == false);
     assert(sol.isPalindrome(10)   == false);
 }
+#endif

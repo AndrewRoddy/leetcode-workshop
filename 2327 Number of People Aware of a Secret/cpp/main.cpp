@@ -55,6 +55,8 @@ public:
 // END 
 ////////////////////////
 
+#ifndef TESTING // Skipped when tests.cpp includes this file
+
 int main() {
     Solution test;
 
@@ -62,3 +64,4 @@ int main() {
     
     std::cout << std::endl << "All tests passed!" << std::endl << std::endl;
 }
+#endif
