@@ -5,7 +5,7 @@
 3. I can log my improvements and overall progress easier
 
 **File Structure**
- - Programs will be sorted based off of number
- - The folder inside the problem number will be the date of completion
- - Numbers after date will be edits made on same date
+ - Every problem has its own folder in the repo root, named by number and title
+ - Inside is a folder per language, e.g. `0001 Two Sum/cpp/twosum.cpp`
+ - Solutions are updated in place, older attempts are in the git history
  - The comments on the top will show "Beats xx.xx% of people"
