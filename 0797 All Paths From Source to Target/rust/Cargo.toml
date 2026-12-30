@@ -1,0 +1,8 @@
+[package]
+name = "all-paths"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "all-paths"
+path = "main.rs"

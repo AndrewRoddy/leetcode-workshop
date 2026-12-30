@@ -1,0 +1,8 @@
+[package]
+name = "leaf-similar"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "leaf-similar"
+path = "main.rs"

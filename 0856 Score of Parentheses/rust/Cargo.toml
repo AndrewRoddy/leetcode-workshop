@@ -1,0 +1,8 @@
+[package]
+name = "parentheses-score"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "parentheses-score"
+path = "main.rs"

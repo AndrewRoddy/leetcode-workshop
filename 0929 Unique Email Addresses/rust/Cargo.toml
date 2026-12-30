@@ -1,0 +1,8 @@
+[package]
+name = "unique-emails"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "unique-emails"
+path = "main.rs"

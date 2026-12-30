@@ -10,8 +10,10 @@
 144 Binary Tree Preorder Traversal
 637 Average of Levels in Binary Tree
 559 Maximum Depth of N-ary Tree
+872 Leaf-Similar Trees
 21 Merge Two Sorted Lists
 100 Same Tree
+929 Unique Email Addresses
 706 Design HashMap
 543 Diameter of Binary Tree
 566 Reshape the Matrix
@@ -28,23 +30,29 @@
 13 Roman to Integer
 1317 Convert Integer to the Sum of Two No-Zero Integers
 3675 Minimum Operations to Transform String
+797 All Paths From Source to Target
 46 Permutations
 763 Partition Labels
 366 Find Leaves of Binary Tree
 22 Generate Parentheses
 230 Kth Smallest Element in a BST
 39 Combination Sum
+841 Keys and Rooms
+784 Letter Case Permutation
 77 Combinations
 406 Queue Reconstruction by Height
+921 Minimum Add to Make Parentheses Valid
 695 Max Area of Island
 216 Combination Sum III
 102 Binary Tree Level Order Traversal
 701 Insert into a Binary Search Tree
 714 Best Time to Buy and Sell Stock with Transaction Fee
 513 Find Bottom Left Tree Value
+814 Binary Tree Pruning
 538 Convert BST to Greater Tree
 12 Integer to Roman
 122 Best Time to Buy and Sell Stock II
+802 Find Eventual Safe States
 199 Binary Tree Right Side View
 547 Number of Provinces
 712 Minimum ASCII Delete Sum for Two Strings
@@ -57,11 +65,13 @@
 64 Minimum Path Sum
 529 Minesweeper
 684 Redundant Connection
+863 All Nodes Distance K in Binary Tree
 62 Unique Paths
 609 Find Duplicate File in System
 592 Fraction Addition and Subtraction
 133 Clone Graph
 515 Find Largest Value in Each Tree Row
+856 Score of Parentheses
 148 Sort List
 36 Valid Sudoku
 641 Design Circular Deque

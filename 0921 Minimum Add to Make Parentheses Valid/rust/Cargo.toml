@@ -1,0 +1,8 @@
+[package]
+name = "add-parentheses"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "add-parentheses"
+path = "main.rs"
