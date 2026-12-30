@@ -1,22 +1,29 @@
 """Runs the tests for every question, then shows the results in the browser.
 
     uv run main.py             run everything and open the page
-    uv run main.py --no-open   run everything without opening the page
+    uv run main.py --rust      only run one language, also --cpp and --python
+    uv run main.py --no-open   run without opening the page
+
+Flags can be combined, like --cpp --rust --no-open
 """
 
+import argparse
 import json
 import os
 import re
 import signal
 import subprocess
-import sys
 import tempfile
 import webbrowser
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from html import escape
 from pathlib import Path
 from string import Template
+from threading import Lock
+
+from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -25,6 +32,8 @@ LABELS = ["Easy", "Medium", "Hard"]
 COMPILE_SECONDS = 60
 CPP_SECONDS = 10
 PYTHON_SECONDS = 60  # Longer because uv may need to set up the environment
+RUST_SECONDS = 60  # Includes compiling
+DOTNET_SECONDS = 120  # Includes compiling, and downloading xunit the first time
 
 
 def run(command, folder, seconds):
@@ -71,10 +80,24 @@ def test_python(folder):
     return code == 0, output
 
 
+def test_rust(folder):
+    code, output = run(["cargo", "test", "--quiet"], folder, RUST_SECONDS)
+    return code == 0, output
+
+
+def test_dotnet(folder):
+    # Without these, build processes can stay open in the background and leave run() waiting
+    command = ["dotnet", "test", "--nologo", "-nodeReuse:false", "-p:UseSharedCompilation=false"]
+    code, output = run(command, folder, DOTNET_SECONDS)
+    return code == 0, output
+
+
 # To add a language: folder name -> (name on the page, solution file, test file, how to test it)
 LANGUAGES = {
     "cpp": ("C++", "main.cpp", "tests.cpp", test_cpp),
     "python": ("Python", "main.py", "tests.py", test_python),
+    "rust": ("Rust", "main.rs", "tests.rs", test_rust),
+    "dotnet": ("C#", "main.cs", "tests.cs", test_dotnet),
 }
 
 
@@ -116,10 +139,11 @@ def sort_questions(questions):
     return ranked
 
 
-def run_tests(questions):
+def run_tests(questions, languages):
+    """Runs the tests with a progress bar per language. Their output is only saved to results.json"""
     def run_one(job):
         question, language = job
-        name, _, tests, test = LANGUAGES[language]
+        _, _, tests, test = LANGUAGES[language]
         folder = ROOT / question["folder"] / language
         if (folder / tests).exists():
             passed, output = test(folder)
@@ -127,19 +151,37 @@ def run_tests(questions):
         else:
             status, output = "untested", ""
         question["results"][language] = {"status": status, "output": output}
-        return question, name, status, output
+        with lock:  # Tests finish on different threads
+            counts[language][status] += 1
+            progress.update(bars[language], advance=1, counts=describe(counts[language]))
+
+    def describe(count):
+        parts = [f"[green]{count['pass']} passed[/]"]
+        if count["fail"]:
+            parts.append(f"[red]{count['fail']} failed[/]")
+        if count["untested"]:
+            parts.append(f"[yellow]{count['untested']} without tests[/]")
+        return "  ".join(parts)
 
     jobs = [
         (question, language)
         for question in questions
-        for language, (_, solution, tests, _) in LANGUAGES.items()
+        for language in languages
+        for _, solution, tests, _ in [LANGUAGES[language]]
         if any((ROOT / question["folder"] / language / file).exists() for file in (solution, tests))
     ]
-    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
-        for question, name, status, output in pool.map(run_one, jobs):
-            print(f"{status.upper():<9} {question['number']} {question['title']} ({name})")
-            if status == "fail":
-                print("\n".join("          " + line for line in output.splitlines()[-15:]))
+    lock = Lock()
+    totals = Counter(language for _, language in jobs)
+    counts = {language: Counter() for language in totals}
+    progress = Progress(
+        TextColumn("{task.description}"), BarColumn(), MofNCompleteColumn(), TextColumn("{task.fields[counts]}"),
+    )
+    bars = {
+        language: progress.add_task(LANGUAGES[language][0], total=totals[language], counts="")
+        for language in languages if totals[language]
+    }
+    with progress, ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        list(pool.map(run_one, jobs))  # list() so an error in a thread isn't hidden
 
 
 def language_scores(questions):
@@ -183,9 +225,24 @@ def build_page(questions, time):
     )
 
 
+def read_flags():
+    """Every language in LANGUAGES gets its own flag, and using none of them means all of them"""
+    parser = argparse.ArgumentParser(
+        description="Runs the tests for every question, then shows the results in the browser.",
+        allow_abbrev=False,
+    )
+    for language, (name, *_) in LANGUAGES.items():
+        parser.add_argument(f"--{language}", action="append_const", dest="languages", const=language,
+                            help=f"only run {name}, can be combined with other languages")
+    parser.add_argument("--no-open", action="store_true", help="don't open the page")
+    flags = parser.parse_args()
+    return flags.languages or list(LANGUAGES), not flags.no_open
+
+
 def main():
+    languages, open_page = read_flags()
     questions = find_questions()
-    run_tests(questions)
+    run_tests(questions, languages)
 
     time = datetime.now()
     results = {"time": time.isoformat(timespec="seconds"), "questions": questions}
@@ -193,9 +250,8 @@ def main():
     page = SRC / "index.html"
     page.write_text(build_page(questions, time), encoding="utf-8")
 
-    print("\n" + "\n".join(language_scores(questions)))
-    print(f"Saved to {page}")
-    if "--no-open" not in sys.argv:
+    print(f"\nSaved to {page}")
+    if open_page:
         webbrowser.open(page.as_uri())
 
 
