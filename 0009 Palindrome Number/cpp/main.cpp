@@ -2,16 +2,6 @@
 #include <vector>
 #include <cassert>
 
-////////////////////////
-// 9 
-// Palindrome Number
-// https://leetcode.com/problems/palindrome-number/description/
-// Easy 
-////////////////////////
-// Runtime : 10ms Beats 8.17%
-// Memory  : 12.31MB Beats 5.10%
-////////////////////////
-
 class Solution {
 public:
     bool isPalindrome(int x) {
@@ -35,10 +25,6 @@ public:
         return true;
     }
 };
-
-////////////////////////
-// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 

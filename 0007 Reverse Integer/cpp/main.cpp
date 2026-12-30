@@ -1,17 +1,6 @@
 #include <vector>
 #include <iostream>
 
-////////////////////////
-// 7 
-// Reverse Integer
-// https://leetcode.com/problems/reverse-integer/description/
-// Medium
-////////////////////////
-// Runtime : 0ms Beats 100%
-// Memory  : 8.91MB Beats 5.17%
-////////////////////////
-
-
 class Solution {
 public:
     int reverse(int x) {
@@ -65,10 +54,6 @@ public:
         return final;
     }
 };
-
-////////////////////////
-//////////// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 

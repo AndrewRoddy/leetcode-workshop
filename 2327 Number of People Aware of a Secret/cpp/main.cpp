@@ -2,16 +2,6 @@
 #include <iostream>
 #include <cassert>
 
-////////////////////////
-// 2327
-// Number of People Aware of a Secret
-// https://leetcode.com/problems/number-of-people-aware-of-a-secret/description/
-// Medium
-////////////////////////
-// Runtime : 0ms Beats 100.00%
-// Memory  : 9.14MB Beats 94.95%
-////////////////////////
-
 #include <cmath>
 
 class Solution {
@@ -50,10 +40,6 @@ public:
         return knowers;
     }
 };
-
-////////////////////////
-// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 

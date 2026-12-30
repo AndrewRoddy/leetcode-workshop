@@ -2,16 +2,6 @@
 #include <iostream>
 #include <cassert>
 
-////////////////////////
-// 3674
-// Minimum Operations to Equalize Array 
-// https://leetcode.com/problems/minimum-operations-to-equalize-array/description/
-// Easy
-////////////////////////
-// Runtime : 0ms Beats 100%
-// Memory  : 30.63MB Beats 91.67%
-////////////////////////
-
 class Solution {
 public:
     int minOperations(std::vector<int>& nums) {
@@ -25,10 +15,6 @@ public:
         return 1;
     }
 };
-
-////////////////////////
-// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 

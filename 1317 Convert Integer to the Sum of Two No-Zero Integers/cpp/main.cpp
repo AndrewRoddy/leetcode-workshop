@@ -2,16 +2,6 @@
 #include <iostream>
 #include <cassert>
 
-////////////////////////
-// 1317
-// Convert Integer to the Sum of Two No-Zero Integers
-// https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/description/?envType=daily-question&envId=2025-09-08
-// Easy
-////////////////////////
-// Runtime : 0ms Beats 100%
-// Memory  : 9.30MB Beats 13.18%
-////////////////////////
-
 #include <string>
 
 // code here
@@ -56,10 +46,6 @@ public:
 
     }
 };
-
-////////////////////////
-// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 

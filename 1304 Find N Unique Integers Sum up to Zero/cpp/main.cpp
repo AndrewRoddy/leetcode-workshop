@@ -2,16 +2,6 @@
 #include <iostream>
 #include <cassert>
 
-////////////////////////
-// 1304
-// Find N Unique Integers Sum up to Zero
-// https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/description/?envType=daily-question&envId=2025-09-07
-// Easy
-////////////////////////
-// Runtime : 0s Beats 100%
-// Memory  : 9.35MB Beats 100%
-////////////////////////
-
 #include <cmath>
 
 class Solution {
@@ -41,10 +31,6 @@ public:
         return vec;
     }
 };
-
-////////////////////////
-// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 

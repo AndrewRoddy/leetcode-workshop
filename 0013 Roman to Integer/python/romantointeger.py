@@ -1,13 +1,3 @@
-########################
-# 13
-# Roman to Integer
-# https://leetcode.com/problems/roman-to-integer/description/
-# Easy 
-########################
-# Runtime : 35ms Beats 5.10%
-# Memory  : 13.36MB Beats 13.18%
-########################
-
 def main():
     s = Solution()
     num = s.romanToInt("V")

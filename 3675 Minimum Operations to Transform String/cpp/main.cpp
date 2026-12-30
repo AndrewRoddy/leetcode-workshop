@@ -2,16 +2,6 @@
 #include <iostream>
 #include <cassert>
 
-////////////////////////
-// # 3675
-// Minimum Operations to Transform String
-// https://leetcode.com/problems/minimum-operations-to-transform-string/description/
-// Medium
-////////////////////////
-// Runtime : 41ms Beats 42.10%
-// Memory  : 59.79MB Beats 94.74%
-////////////////////////
-
 using std::string;
 
 class Solution {
@@ -44,10 +34,6 @@ public:
           
     }
 };
-
-////////////////////////
-// END 
-////////////////////////
 
 #ifndef TESTING // Skipped when tests.cpp includes this file
 
