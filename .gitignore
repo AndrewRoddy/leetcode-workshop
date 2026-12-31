@@ -2,6 +2,9 @@
 src/index.html
 src/results.json
 
+# Old solutions, saved by main.py --reset
+src/backups/
+
 # C++
 *.exe
 *.out

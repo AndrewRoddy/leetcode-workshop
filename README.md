@@ -17,6 +17,7 @@
  - Add `--q 2` to only run the 2nd easiest question, or any other position in `src/difficulty.txt`. The questions before and after it show as just their numbers
  - Add `--slow` on a slow computer, like a VM on a phone. Each test gets 5 times as long, and they run one at a time
  - `uv run main.py --clean` just deletes the build files of every question to save space, without running anything. The next run makes them again
+ - `uv run main.py --reset` turns every solution back into a blank starter, after asking. Add `--q 2` or a language to only reset those. The old solutions are copied to `src/backups` first
  - `uv run main.py --random` just prints a random language, without running anything
  - `src/difficulty.txt` sets the order, so add new questions there
 

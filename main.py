@@ -6,6 +6,7 @@
     uv run main.py --slow      for slow computers, like a VM on a phone: more time per test, one at a time
     uv run main.py --no-open   run without opening the page
     uv run main.py --clean     just delete the build files of every question, without running anything
+    uv run main.py --reset     turn solutions back into blank starters, after asking. Works with --q and languages
     uv run main.py --random    just print a random language, without running anything
 
 Flags can be combined, like --cpp --rust --q 2 --no-open
@@ -34,6 +35,9 @@ from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
+STARTERS = SRC / "starters"  # The blank version of every solution, used by --reset
+BACKUPS = SRC / "backups"
+PROGRESS = ROOT / "PROGRESS.md"
 LABELS = ["Easy", "Medium", "Hard"]
 
 COMPILE_SECONDS = 60
@@ -340,6 +344,57 @@ def delete_build_files(questions):
     print(f"Deleted {deleted} of {len(folders)} build folders")
 
 
+def reset_solutions(questions, languages, everything):
+    """Swaps solutions for their blank starters. Copies the old ones to src/backups first"""
+    if not STARTERS.is_dir():
+        raise SystemExit(f"Can't reset, because the blank starters aren't in {STARTERS}")
+
+    changed, missing = [], []
+    for question in questions:
+        for language in languages:
+            name, file, *_ = LANGUAGES[language]
+            solution = ROOT / question["folder"] / language / file
+            starter = STARTERS / question["folder"] / language / file
+            if not solution.exists():
+                continue
+            if not starter.exists():
+                missing.append(f"{question['number']} {question['title']} ({name})")
+            elif solution.read_text(encoding="utf-8") != starter.read_text(encoding="utf-8"):
+                changed.append((solution, starter, f"{question['number']} {question['title']} ({name})"))
+
+    for label in missing:
+        print(f"Skipping {label}, it has no blank starter")
+    old_results = [file for file in (PROGRESS, SRC / "results.json", SRC / "index.html") if everything and file.exists()]
+    if not changed and not old_results:
+        print("Nothing to reset")
+        return
+
+    print("This will reset:")
+    for *_, label in changed:
+        print(f"  {label}")
+    for file in old_results:
+        print(f"  {file.relative_to(ROOT)} (deleted, the next full run makes it again)")
+    try:
+        answer = input('Type "reset" to continue: ')
+    except EOFError:
+        answer = ""
+    if answer.strip().lower() != "reset":
+        print("Cancelled, nothing was changed")
+        return
+
+    # Back up everything before changing anything
+    backup = BACKUPS / f"{datetime.now():%Y-%m-%d %H-%M-%S-%f}"
+    for file in [solution for solution, *_ in changed] + old_results:
+        copy = backup / file.relative_to(ROOT)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(file, copy)
+    for solution, starter, _ in changed:
+        shutil.copyfile(starter, solution)
+    for file in old_results:
+        file.unlink()
+    print(f"Reset {len(changed)} {'solution' if len(changed) == 1 else 'solutions'}. The old files are in {backup}")
+
+
 def question_position(text):
     """Only accepts whole numbers from 1 up, argparse shows the message for anything else"""
     if not text.isdecimal() or int(text) == 0:
@@ -363,19 +418,22 @@ def read_flags():
     parser.add_argument("--no-open", action="store_true", help="don't open the page")
     parser.add_argument("--clean", action="store_true",
                         help="just delete the build files of every question, without running anything")
+    parser.add_argument("--reset", action="store_true",
+                        help="turn solutions back into blank starters, after asking. Works with --q and languages")
     parser.add_argument("--random", action="store_true",
                         help="just print a random language, without running anything")
     flags = parser.parse_args()
-    return flags.languages or list(LANGUAGES), flags.q, flags.slow, not flags.no_open, flags.clean, flags.random
+    return flags
 
 
 def main():
     global time_scale
-    languages, position, slow, open_page, clean, pick_random = read_flags()
-    if clean:
+    flags = read_flags()
+    languages, position = flags.languages or list(LANGUAGES), flags.q
+    if flags.clean:
         delete_build_files(find_questions())
         return
-    if pick_random:
+    if flags.random:
         print(LANGUAGES[random.choice(languages)][0])
         return
 
@@ -387,9 +445,13 @@ def main():
         questions = [every_question[position - 1]]
         before = every_question[:position - 1][-1:]  # Empty for the first question
         after = every_question[position:position + 1]  # Empty for the last one
-    if slow:
+    everything = set(languages) == set(LANGUAGES) and len(questions) == len(every_question)
+    if flags.reset:
+        reset_solutions(questions, languages, everything)
+        return
+    if flags.slow:
         time_scale = SLOW_TIMES
-    run_tests(questions, languages, 1 if slow else min(4, os.cpu_count() or 1))
+    run_tests(questions, languages, 1 if flags.slow else min(4, os.cpu_count() or 1))
     if position:
         show_question(questions[0], before, after)
     show_problems(questions)
@@ -402,11 +464,10 @@ def main():
 
     print(f"\nSaved to {page}")
     # Otherwise the languages and questions that didn't run would disappear from it
-    if set(languages) == set(LANGUAGES) and len(questions) == len(every_question):
-        progress = ROOT / "PROGRESS.md"
-        progress.write_text(build_progress(questions, time), encoding="utf-8")
-        print(f"Saved to {progress}")
-    if open_page:
+    if everything:
+        PROGRESS.write_text(build_progress(questions, time), encoding="utf-8")
+        print(f"Saved to {PROGRESS}")
+    if not flags.no_open:
         webbrowser.open(page.as_uri())
 
 
