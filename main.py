@@ -3,6 +3,7 @@
     uv run main.py             run everything and open the page
     uv run main.py --rust      only run one language, also --cpp and --python
     uv run main.py --q 2       only run the 2nd easiest question, or any other position in the list
+    uv run main.py --slow      for slow computers, like a VM on a phone: more time per test, one at a time
     uv run main.py --no-open   run without opening the page
     uv run main.py --clean     just delete the build files of every question, without running anything
     uv run main.py --random    just print a random language, without running anything
@@ -41,10 +42,17 @@ PYTHON_SECONDS = 60  # Longer because uv may need to set up the environment
 RUST_SECONDS = 60  # Includes compiling
 TYPESCRIPT_SECONDS = 10
 DOTNET_SECONDS = 120  # Includes compiling, and downloading xunit the first time
+SLOW_TIMES = 5  # --slow multiplies all of the limits above by this
+
+time_scale = 1  # Set by main()
+
+TOOK_TOO_LONG = "Took longer than"
+NOT_INSTALLED = "isn't installed or isn't on your PATH"
 
 
 def run(command, folder, seconds):
     """Runs a command and returns (exit code, output). The code is None if it never finished."""
+    seconds *= time_scale
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
     try:
         process = subprocess.Popen(
@@ -54,7 +62,7 @@ def run(command, folder, seconds):
             start_new_session=os.name != "nt",
         )
     except FileNotFoundError:
-        return None, f"{command[0]} isn't installed or isn't on your PATH"
+        return None, f"{command[0]} {NOT_INSTALLED}"
 
     try:
         output, _ = process.communicate(timeout=seconds)
@@ -66,7 +74,7 @@ def run(command, folder, seconds):
         else:
             os.killpg(process.pid, signal.SIGKILL)
         process.communicate()
-        return None, f"Took longer than {seconds} seconds"
+        return None, f"{TOOK_TOO_LONG} {seconds} seconds"
 
 
 def test_cpp(folder):
@@ -165,7 +173,7 @@ def sort_questions(questions):
     return ranked
 
 
-def run_tests(questions, languages):
+def run_tests(questions, languages, workers):
     """Runs the tests with a progress bar per language. Their output is only saved to results.json"""
     def run_one(job):
         question, language = job
@@ -206,8 +214,24 @@ def run_tests(questions, languages):
         language: progress.add_task(LANGUAGES[language][0], total=totals[language], counts="")
         for language in languages if totals[language]
     }
-    with progress, ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+    with progress, ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(run_one, jobs))  # list() so an error in a thread isn't hidden
+
+
+def show_problems(questions):
+    """Points out tests that never finished, because they look the same as wrong answers"""
+    problems = Counter(
+        (LANGUAGES[language][0], result["output"])
+        for question in questions
+        for language, result in question["results"].items()
+        if result["output"].startswith(TOOK_TOO_LONG) or result["output"].endswith(NOT_INSTALLED)
+    )
+    if problems:
+        print()
+    for (name, problem), count in problems.items():
+        print(f"{name}: {problem} ({count} {'question' if count == 1 else 'questions'})")
+    if time_scale == 1 and any(problem.startswith(TOOK_TOO_LONG) for _, problem in problems):
+        print("Add --slow to allow more time")
 
 
 def language_scores(questions):
@@ -334,17 +358,20 @@ def read_flags():
                             help=f"only run {name}, can be combined with other languages")
     parser.add_argument("--q", type=question_position, metavar="N",
                         help="only run the Nth easiest question, following src/difficulty.txt")
+    parser.add_argument("--slow", action="store_true",
+                        help=f"allow {SLOW_TIMES} times as long and run one test at a time, for slow computers")
     parser.add_argument("--no-open", action="store_true", help="don't open the page")
     parser.add_argument("--clean", action="store_true",
                         help="just delete the build files of every question, without running anything")
     parser.add_argument("--random", action="store_true",
                         help="just print a random language, without running anything")
     flags = parser.parse_args()
-    return flags.languages or list(LANGUAGES), flags.q, not flags.no_open, flags.clean, flags.random
+    return flags.languages or list(LANGUAGES), flags.q, flags.slow, not flags.no_open, flags.clean, flags.random
 
 
 def main():
-    languages, position, open_page, clean, pick_random = read_flags()
+    global time_scale
+    languages, position, slow, open_page, clean, pick_random = read_flags()
     if clean:
         delete_build_files(find_questions())
         return
@@ -360,9 +387,12 @@ def main():
         questions = [every_question[position - 1]]
         before = every_question[:position - 1][-1:]  # Empty for the first question
         after = every_question[position:position + 1]  # Empty for the last one
-    run_tests(questions, languages)
+    if slow:
+        time_scale = SLOW_TIMES
+    run_tests(questions, languages, 1 if slow else min(4, os.cpu_count() or 1))
     if position:
         show_question(questions[0], before, after)
+    show_problems(questions)
 
     time = datetime.now()
     results = {"time": time.isoformat(timespec="seconds"), "questions": questions}
