@@ -1,16 +1,16 @@
 # Leetcode Workshop
 
 - C++: 8 of 114 passing
-- Python: 1 of 114 passing
-- Rust: 0 of 114 passing
-- C#: 0 of 114 passing
-- TypeScript: 0 of 114 passing
+- Python: 2 of 114 passing
+- Rust: 1 of 114 passing
+- C#: 1 of 114 passing
+- TypeScript: 1 of 114 passing
 
-Easiest first. Last run December 30, 2026.
+Easiest first. Last run December 31, 2026.
 
 | #    | C++ | Py  | Ru  | C#  | TS  |
 | ---- | --- | --- | --- | --- | --- |
-| 3674 | ✓   | ✗   | ✗   | ✗   | ✗   |
+| 3674 | ✓   | ✓   | ✓   | ✓   | ✓   |
 | 1304 | ✓   | ✗   | ✗   | ✗   | ✗   |
 | 700  | ✗   | ✗   | ✗   | ✗   | ✗   |
 | 1656 | ✗   | ✗   | ✗   | ✗   | ✗   |

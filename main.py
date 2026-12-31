@@ -4,6 +4,7 @@
     uv run main.py --rust      only run one language, also --cpp and --python
     uv run main.py --q 10      only run the 10 easiest questions, or any other number
     uv run main.py --no-open   run without opening the page
+    uv run main.py --clean     just delete the build files of every question, without running anything
     uv run main.py --random    just print a random language, without running anything
 
 Flags can be combined, like --cpp --rust --q 10 --no-open
@@ -15,6 +16,7 @@ import json
 import os
 import random
 import re
+import shutil
 import signal
 import subprocess
 import tempfile
@@ -111,6 +113,14 @@ LANGUAGES = {
     "rust": ("Rust", "main.rs", "tests.rs", test_rust),
     "dotnet": ("C#", "main.cs", "tests.cs", test_dotnet),
     "typescript": ("TypeScript", "main.ts", "tests.ts", test_typescript),
+}
+
+# What --clean deletes from each language folder. All of it is gitignored and made again when needed
+BUILD_FOLDERS = {
+    "python": [".venv", "__pycache__", ".pytest_cache"],
+    "rust": ["target"],
+    "dotnet": ["bin", "obj", "TestResults"],
+    "typescript": ["node_modules"],
 }
 
 # Column names in PROGRESS.md, for languages with a long name
@@ -260,6 +270,29 @@ def build_progress(questions, time):
     return f"# Leetcode Workshop\n\n{scores}\n\nEasiest first. Last run {date}.\n\n" + "\n".join(lines) + "\n"
 
 
+def delete_build_files(questions):
+    """Only looks inside question folders, so the root .venv running this is left alone"""
+    def delete(folder):
+        try:
+            shutil.rmtree(folder)
+            return True
+        except OSError as error:
+            print(f"Couldn't delete all of {folder}: {error}")
+            return False
+
+    folders = [
+        folder
+        for question in questions
+        for language, names in BUILD_FOLDERS.items()
+        for folder in (ROOT / question["folder"] / language / name for name in names)
+        if folder.is_dir()
+    ]
+    print("Deleting build files...")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        deleted = sum(pool.map(delete, folders))
+    print(f"Deleted {deleted} of {len(folders)} build folders")
+
+
 def question_count(text):
     """Only accepts whole numbers from 1 up, argparse shows the message for anything else"""
     if not text.isdecimal() or int(text) == 0:
@@ -279,14 +312,19 @@ def read_flags():
     parser.add_argument("--q", type=question_count, metavar="N",
                         help="only run the N easiest questions, following src/difficulty.txt")
     parser.add_argument("--no-open", action="store_true", help="don't open the page")
+    parser.add_argument("--clean", action="store_true",
+                        help="just delete the build files of every question, without running anything")
     parser.add_argument("--random", action="store_true",
                         help="just print a random language, without running anything")
     flags = parser.parse_args()
-    return flags.languages or list(LANGUAGES), flags.q, not flags.no_open, flags.random
+    return flags.languages or list(LANGUAGES), flags.q, not flags.no_open, flags.clean, flags.random
 
 
 def main():
-    languages, count, open_page, pick_random = read_flags()
+    languages, count, open_page, clean, pick_random = read_flags()
+    if clean:
+        delete_build_files(find_questions())
+        return
     if pick_random:
         print(LANGUAGES[random.choice(languages)][0])
         return

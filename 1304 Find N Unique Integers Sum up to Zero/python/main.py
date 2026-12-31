@@ -9,7 +9,11 @@ class Solution:
         :type n: int
         :rtype: List[int]
         """
-        # code here
+        arr = []
+        for i in range(n):
+            print(f"{n}")
+            if round(n / 2) <= i:
+                print("half")
         return []
 
 

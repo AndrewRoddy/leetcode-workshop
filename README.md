@@ -15,6 +15,7 @@
  - It also updates `PROGRESS.md`, a plain text version of the results, when every question is run in every language
  - Add `--cpp`, `--python`, `--rust`, `--dotnet` or `--typescript` to only run that language
  - Add `--q 10` to only run the 10 easiest questions, or any other number
+ - `uv run main.py --clean` just deletes the build files of every question to save space, without running anything. The next run makes them again
  - `uv run main.py --random` just prints a random language, without running anything
  - `src/difficulty.txt` sets the order, so add new questions there
 
