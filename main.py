@@ -2,12 +2,12 @@
 
     uv run main.py             run everything and open the page
     uv run main.py --rust      only run one language, also --cpp and --python
-    uv run main.py --q 10      only run the 10 easiest questions, or any other number
+    uv run main.py --q 2       only run the 2nd easiest question, or any other position in the list
     uv run main.py --no-open   run without opening the page
     uv run main.py --clean     just delete the build files of every question, without running anything
     uv run main.py --random    just print a random language, without running anything
 
-Flags can be combined, like --cpp --rust --q 10 --no-open
+Flags can be combined, like --cpp --rust --q 2 --no-open
 Running every question in every language also updates PROGRESS.md
 """
 
@@ -220,7 +220,23 @@ def language_scores(questions):
     return scores
 
 
-def build_page(questions, time):
+def show_question(question, before, after):
+    """Prints one question's results, between the numbers of the questions next to it"""
+    marks = {"pass": "✓", "fail": "✗", "untested": "no tests"}
+    results = [
+        f"{name} {marks[question['results'][language]['status']]}"
+        for language, (name, *_) in LANGUAGES.items() if language in question["results"]
+    ]
+    lines = [
+        *(f"{q['number']:>4}" for q in before),
+        "   ".join([f"{question['number']:>4}", question["title"], *results]),
+        *(f"{q['number']:>4}" for q in after),
+    ]
+    print("\n" + "\n".join(lines))
+
+
+def build_page(questions, time, before=(), after=()):
+    """The questions before and after only show their number"""
     marks = {
         "pass": '<span class="pass" role="img" aria-label="Passing">&#10003;</span>',
         "fail": '<span class="fail" role="img" aria-label="Not passing">&#10007;</span>',
@@ -242,6 +258,13 @@ def build_page(questions, time):
             f'<td>{title}</td><td>{q["difficulty"]}</td>{cells}</tr>'
         )
 
+    def number_rows(neighbors):
+        return [
+            f'            <tr><td class="number">{q["number"]}</td><td colspan="{len(used) + 2}"></td></tr>'
+            for q in neighbors
+        ]
+
+    rows = number_rows(before) + rows + number_rows(after)
     template = Template((SRC / "template.html").read_text(encoding="utf-8"))
     return template.substitute(
         scores="".join(f"<li>{score}</li>" for score in language_scores(questions)),
@@ -293,7 +316,7 @@ def delete_build_files(questions):
     print(f"Deleted {deleted} of {len(folders)} build folders")
 
 
-def question_count(text):
+def question_position(text):
     """Only accepts whole numbers from 1 up, argparse shows the message for anything else"""
     if not text.isdecimal() or int(text) == 0:
         raise argparse.ArgumentTypeError(f"{text!r} should be a whole number, 1 or more")
@@ -309,8 +332,8 @@ def read_flags():
     for language, (name, *_) in LANGUAGES.items():
         parser.add_argument(f"--{language}", action="append_const", dest="languages", const=language,
                             help=f"only run {name}, can be combined with other languages")
-    parser.add_argument("--q", type=question_count, metavar="N",
-                        help="only run the N easiest questions, following src/difficulty.txt")
+    parser.add_argument("--q", type=question_position, metavar="N",
+                        help="only run the Nth easiest question, following src/difficulty.txt")
     parser.add_argument("--no-open", action="store_true", help="don't open the page")
     parser.add_argument("--clean", action="store_true",
                         help="just delete the build files of every question, without running anything")
@@ -321,7 +344,7 @@ def read_flags():
 
 
 def main():
-    languages, count, open_page, clean, pick_random = read_flags()
+    languages, position, open_page, clean, pick_random = read_flags()
     if clean:
         delete_build_files(find_questions())
         return
@@ -330,14 +353,22 @@ def main():
         return
 
     every_question = find_questions()
-    questions = every_question[:count]  # Easiest first, and a count of None keeps them all
+    questions, before, after = every_question, [], []
+    if position:
+        if position > len(every_question):
+            raise SystemExit(f"--q {position} is too high, there are only {len(every_question)} questions")
+        questions = [every_question[position - 1]]
+        before = every_question[:position - 1][-1:]  # Empty for the first question
+        after = every_question[position:position + 1]  # Empty for the last one
     run_tests(questions, languages)
+    if position:
+        show_question(questions[0], before, after)
 
     time = datetime.now()
     results = {"time": time.isoformat(timespec="seconds"), "questions": questions}
     (SRC / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     page = SRC / "index.html"
-    page.write_text(build_page(questions, time), encoding="utf-8")
+    page.write_text(build_page(questions, time, before, after), encoding="utf-8")
 
     print(f"\nSaved to {page}")
     # Otherwise the languages and questions that didn't run would disappear from it
