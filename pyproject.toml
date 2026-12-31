@@ -3,9 +3,6 @@ name = "leetcode-workshop"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Andrew Roddy", email = "133283723+AndrewRoddy@users.noreply.github.com" }
-]
 requires-python = ">=3.15"
 dependencies = [
     "rich>=15.0.0",
