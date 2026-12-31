@@ -9,8 +9,14 @@ class Solution:
         :type nums: List[int]
         :rtype: int
         """
+        first = nums[0]
+        total = 0
+        for num in nums:
+            if num != first:
+                total += 1
+
         # code here
-        return 0
+        return total
 
 
 if __name__ == "__main__":

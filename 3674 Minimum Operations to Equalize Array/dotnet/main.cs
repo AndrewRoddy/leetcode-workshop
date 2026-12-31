@@ -2,8 +2,15 @@ public class Solution
 {
     public int MinOperations(int[] nums)
     {
-        // code here
-        return 0;
+        int total = 0;
+        int first = nums[0];
+        foreach (var num in nums) {
+            if (num != first) {
+                total += 1;
+            }
+        }
+            
+        return total;
     }
 }
 

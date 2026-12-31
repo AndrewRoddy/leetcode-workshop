@@ -2,8 +2,14 @@ struct Solution;
 
 impl Solution {
     pub fn min_operations(nums: Vec<i32>) -> i32 {
-        // code here
-        0
+        let mut total = 0;
+        let first = nums[0].clone();
+        for num in nums {
+            if num != first {
+                total += 1;
+            }
+        }
+        return total;
     }
 }
 
