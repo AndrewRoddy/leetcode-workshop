@@ -1,15 +1,15 @@
 export function minOperations(nums: number[]): number {
-  let total: number = 0;
-  let first: number = nums[0];
-  for (let num of nums) {
-    if (num !== first) {
-      total += 1;
+  for (let i: number = 1; i < nums.length; ++i) {
+    if (nums[i - 1] != nums[i]) {
+      return 1;
     }
   }
-  return total;
+  return 0;
 }
 
 // Skipped when tests.ts imports this file
 if (process.argv[1] === import.meta.filename) {
   console.log(minOperations([1, 2]));
+  console.log(minOperations([5, 5, 5]));
+  console.log(minOperations([1, 2, 3]));
 }

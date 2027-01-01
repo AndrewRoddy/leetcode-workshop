@@ -1,6 +1,8 @@
 def main():
     s = Solution()
     print(s.minOperations([1, 2]))
+    print(s.minOperations([5, 5, 5]))
+    print(s.minOperations([1, 2, 3]))
 
 
 class Solution:
@@ -9,14 +11,10 @@ class Solution:
         :type nums: List[int]
         :rtype: int
         """
-        first = nums[0]
-        total = 0
-        for num in nums:
-            if num != first:
-                total += 1
-
-        # code here
-        return total
+        for i in range(1, len(nums)):
+            if nums[i - 1] != nums[i]:
+                return 1
+        return 0
 
 
 if __name__ == "__main__":
