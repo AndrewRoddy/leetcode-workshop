@@ -33,3 +33,20 @@ fn edges() {
     assert!(is_valid(&Solution::insert_into_bst(make_tree("[5,3,8]"), -4), vec![-4, 3, 5, 8])); // New smallest
     assert!(is_valid(&Solution::insert_into_bst(make_tree("[5,3,8]"), 100), vec![3, 5, 8, 100])); // New largest
 }
+
+#[test]
+fn more_edges() {
+    assert!(is_valid(&Solution::insert_into_bst(make_tree("[5,3,8,2,4,7,9]"), 6), vec![2, 3, 4, 5, 6, 7, 8, 9]));
+    assert!(is_valid(&Solution::insert_into_bst(make_tree("[100,50]"), 75), vec![50, 75, 100]));
+}
+
+#[test]
+fn long_chain() {
+    // Every even number, so 999 goes in the middle
+    let mut values = "0".to_string();
+    for i in 1..1000 {
+        values += &format!(",null,{}", i * 2);
+    }
+    let expected: Vec<i32> = (0..1001).map(|i| if i < 500 { i * 2 } else { if i == 500 { 999 } else { i * 2 - 2 } }).collect();
+    assert!(is_valid(&Solution::insert_into_bst(make_tree(&values), 999), expected));
+}

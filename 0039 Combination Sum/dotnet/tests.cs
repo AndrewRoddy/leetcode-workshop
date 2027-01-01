@@ -25,4 +25,22 @@ public class Tests
         Assert.Equal(Sorted(new int[][] { [2, 2, 3], [7] }), Sorted(test.CombinationSum([7, 3, 2], 7))); // The candidates aren't always sorted
         Assert.Equal(Sorted(new int[][] { }), Sorted(test.CombinationSum([4, 6], 9)));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(Sorted(new int[][] { [3, 4, 4], [3, 8], [4, 7] }), Sorted(test.CombinationSum([8, 7, 4, 3], 11)));
+        Assert.Equal(Sorted(new int[][] { [2, 2, 2, 2], [2, 2, 4], [4, 4] }), Sorted(test.CombinationSum([2, 4], 8)));
+        Assert.Equal(Sorted(new int[][] { [40] }), Sorted(test.CombinationSum([40], 40)));
+        Assert.Equal(Sorted(new int[][] { [3, 3, 5], [3, 8] }), Sorted(test.CombinationSum([3, 5, 8], 11)));
+    }
+
+    [Fact]
+    public void LongAnswer()
+    {
+        var test = new Solution();
+        // The only answer uses the 2 twenty times
+        Assert.Equal(Sorted(new int[][] { [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] }), Sorted(test.CombinationSum([2, 39], 40)));
+    }
 }

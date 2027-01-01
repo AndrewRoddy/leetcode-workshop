@@ -40,4 +40,26 @@ public class Tests
         Assert.Equal(-1, map.Get(1001));
         Assert.Equal(30, map.Get(10001));
     }
+
+    [Fact]
+    public void Biggest()
+    {
+        // 3000 keys, spread over the whole range. Then half of them are removed
+        var map = new MyHashMap();
+        for (int i = 0; i < 3000; i++) map.Put(i * 331, i);
+        for (int i = 0; i < 3000; i += 2) map.Remove(i * 331);
+        for (int i = 0; i < 3000; i++) Assert.Equal(i % 2 == 0 ? -1 : i, map.Get(i * 331));
+    }
+
+    [Fact]
+    public void PutBack()
+    {
+        var map = new MyHashMap();
+        map.Put(3, 4);
+        map.Remove(3);
+        map.Put(3, 5);
+        Assert.Equal(5, map.Get(3));
+        map.Put(3, 0);
+        Assert.Equal(0, map.Get(3)); // A 0 isn't the same as missing
+    }
 }

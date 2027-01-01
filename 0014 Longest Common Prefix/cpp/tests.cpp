@@ -21,5 +21,11 @@ int main() {
     assert(run({"same", "same", "same"}) == "same");
     assert(run({"cir", "car"}) == "c");
 
+    assert(run({"xab", "yab"}) == ""); // They share an end, not a start
+    assert(run({"abcd", "ab", "abce"}) == "ab");
+    assert(run({"abab", "aba", "abc"}) == "ab");
+    assert(run({"flower", "flower", "flowed"}) == "flowe");
+    assert(run({"a", ""}) == "");
+
     std::cout << "All tests passed!" << std::endl;
 }

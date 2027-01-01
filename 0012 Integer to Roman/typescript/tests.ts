@@ -17,3 +17,14 @@ test("edges", () => {
     assert.equal(intToRoman(3888), "MMMDCCCLXXXVIII"); // The longest one
     assert.equal(intToRoman(3999), "MMMCMXCIX");
 });
+
+test("more edges", () => {
+    assert.equal(intToRoman(9), "IX");
+    assert.equal(intToRoman(40), "XL");
+    assert.equal(intToRoman(90), "XC");
+    assert.equal(intToRoman(400), "CD");
+    assert.equal(intToRoman(900), "CM");
+    assert.equal(intToRoman(500), "D");
+    assert.equal(intToRoman(2025), "MMXXV");
+    assert.equal(intToRoman(1666), "MDCLXVI"); // One of each
+});

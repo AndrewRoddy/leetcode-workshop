@@ -19,5 +19,22 @@ int main() {
     assert(run({5, 1}, 5) == 1);
     assert(run({100000, 100000, 100000}, 250000) == 2);
 
+    assert(run({3, 3, 3}, 8) == 2);
+    assert(run({1, 1, 1, 1}, 10) == 4); // Coins left over
+
+    { // Biggest
+        // 100,000 bars, the most LeetCode allows, from most to least expensive
+        // 1 + 2 + ... + 14141 is exactly 99991011
+        std::vector<int> costs;
+        for (int i = 0; i < 100000; ++i) costs.push_back(100000 - i);
+        assert(run(costs, 99991011) == 14141);
+    }
+
+    { // One coin short
+        std::vector<int> costs;
+        for (int i = 0; i < 100000; ++i) costs.push_back(100000 - i);
+        assert(run(costs, 99991010) == 14140);
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

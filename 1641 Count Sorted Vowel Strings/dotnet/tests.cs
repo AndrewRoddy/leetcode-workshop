@@ -18,4 +18,13 @@ public class Tests
         Assert.Equal(35, test.CountVowelStrings(3));
         Assert.Equal(316251, test.CountVowelStrings(50)); // The largest n
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(70, test.CountVowelStrings(4));
+        Assert.Equal(1001, test.CountVowelStrings(10));
+        Assert.Equal(292825, test.CountVowelStrings(49));
+    }
 }

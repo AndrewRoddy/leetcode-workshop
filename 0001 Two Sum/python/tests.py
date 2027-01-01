@@ -21,3 +21,14 @@ def test_examples():
 def test_negatives_and_zeros():
     assert is_valid([-1, -2, -3, -4, -5], -8)
     assert is_valid([0, 4, 3, 0], 0)
+
+
+def test_more_edges():
+    assert is_valid([1000000000, 3, -1000000000, 5], 0)
+    assert is_valid([5, 1, 2, 5], 10)  # The same number at both ends
+
+
+def test_biggest():
+    # 10,000 numbers, the most LeetCode allows. Only the last two work
+    nums = [i * 2 for i in range(10000)]
+    assert is_valid(nums, 39994)

@@ -18,3 +18,15 @@ test("edges", () => {
     assert.deepEqual(sorted(combinationSum([7, 3, 2], 7)), sorted([[2, 2, 3], [7]])); // The candidates aren't always sorted
     assert.deepEqual(sorted(combinationSum([4, 6], 9)), sorted([]));
 });
+
+test("more edges", () => {
+    assert.deepEqual(sorted(combinationSum([8, 7, 4, 3], 11)), sorted([[3, 4, 4], [3, 8], [4, 7]]));
+    assert.deepEqual(sorted(combinationSum([2, 4], 8)), sorted([[2, 2, 2, 2], [2, 2, 4], [4, 4]]));
+    assert.deepEqual(sorted(combinationSum([40], 40)), sorted([[40]]));
+    assert.deepEqual(sorted(combinationSum([3, 5, 8], 11)), sorted([[3, 3, 5], [3, 8]]));
+});
+
+test("long answer", () => {
+    // The only answer uses the 2 twenty times
+    assert.deepEqual(sorted(combinationSum([2, 39], 40)), sorted([[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]));
+});

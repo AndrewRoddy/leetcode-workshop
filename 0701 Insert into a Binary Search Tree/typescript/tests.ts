@@ -23,3 +23,16 @@ test("edges", () => {
     assert.ok(isValid(insertIntoBST(makeTree([5, 3, 8]), -4), [-4, 3, 5, 8])); // New smallest
     assert.ok(isValid(insertIntoBST(makeTree([5, 3, 8]), 100), [3, 5, 8, 100])); // New largest
 });
+
+test("more edges", () => {
+    assert.ok(isValid(insertIntoBST(makeTree([5, 3, 8, 2, 4, 7, 9]), 6), [2, 3, 4, 5, 6, 7, 8, 9]));
+    assert.ok(isValid(insertIntoBST(makeTree([100, 50]), 75), [50, 75, 100]));
+});
+
+test("long chain", () => {
+    // Every even number, so 999 goes in the middle
+    const values: (number | null)[] = [0];
+    for (let i = 1; i < 1000; i++) values.push(null, i * 2);
+    const expected = Array.from({ length: 1001 }, (_, i) => i < 500 ? i * 2 : i === 500 ? 999 : i * 2 - 2);
+    assert.ok(isValid(insertIntoBST(makeTree(values), 999), expected));
+});

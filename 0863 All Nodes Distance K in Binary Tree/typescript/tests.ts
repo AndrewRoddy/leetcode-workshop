@@ -26,3 +26,22 @@ test("edges", () => {
     assert.deepEqual(run([0, 1, null, 3, 2], 2, 1), [1]);
     assert.deepEqual(run([1, 2, null, 3], 1, 2), [3]);
 });
+
+test("more edges", () => {
+    assert.deepEqual(run([1, 2, 3, 4, 5, 6, 7], 2, 3), [6, 7]); // Up through the root and back down
+    assert.deepEqual(run([1, 2, 3, 4, 5, 6, 7], 1, 2), [4, 5, 6, 7]);
+    assert.deepEqual(run([1, 2, 3], 2, 5), []);
+});
+
+test("biggest", () => {
+    // 500 nodes in one long chain, the most LeetCode allows
+    const values: (number | null)[] = [0];
+    for (let i = 1; i < 500; i++) values.push(null, i);
+    assert.deepEqual(run(values, 250, 100), [150, 350]);
+});
+
+test("biggest end to end", () => {
+    const values: (number | null)[] = [0];
+    for (let i = 1; i < 500; i++) values.push(null, i);
+    assert.deepEqual(run(values, 499, 499), [0]);
+});

@@ -18,5 +18,12 @@ int main() {
     assert(test.reverse(INT_MAX) == 0);
     assert(test.reverse(INT_MIN) == 0);
 
+    assert(test.reverse(-10) == -1);
+    assert(test.reverse(1000000003) == 0); // 3000000001 is too big
+    assert(test.reverse(1463847412) == 2147483641); // Just fits
+    assert(test.reverse(-1463847412) == -2147483641);
+    assert(test.reverse(-1563847412) == 0);
+    assert(test.reverse(900000) == 9);
+
     std::cout << "All tests passed!" << std::endl;
 }

@@ -29,5 +29,9 @@ int main() {
     assert(isClose(run({{"a", "b"}, {"c", "d"}}, {2.0, 4.0}, {{"a", "d"}, {"d", "c"}}), {-1.0, 0.25})); // Two groups that never meet
     assert(isClose(run({{"a", "b"}, {"c", "b"}, {"c", "d"}}, {2.0, 4.0, 8.0}, {{"a", "d"}, {"d", "a"}}), {4.0, 0.25}));
 
+    assert(isClose(run({{"a", "b"}, {"b", "c"}, {"c", "d"}, {"d", "e"}}, {2.0, 2.0, 2.0, 2.0}, {{"a", "e"}, {"e", "a"}, {"b", "d"}}), {16.0, 0.0625, 4.0})); // Four steps
+    assert(isClose(run({{"a", "b"}}, {4.0}, {{"b", "b"}, {"c", "c"}}), {1.0, -1.0})); // Only a known name divided by itself is 1
+    assert(isClose(run({{"a", "b"}, {"a", "c"}}, {2.0, 8.0}, {{"b", "c"}, {"c", "b"}}), {4.0, 0.25})); // Has to go through a
+
     std::cout << "All tests passed!" << std::endl;
 }

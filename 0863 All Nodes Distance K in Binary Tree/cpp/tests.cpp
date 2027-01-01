@@ -30,5 +30,28 @@ int main() {
     assert((run({0, 1, null, 3, 2}, 2, 1) == std::vector<int>{1}));
     assert((run({1, 2, null, 3}, 1, 2) == std::vector<int>{3}));
 
+    assert((run({1, 2, 3, 4, 5, 6, 7}, 2, 3) == std::vector<int>{6, 7})); // Up through the root and back down
+    assert((run({1, 2, 3, 4, 5, 6, 7}, 1, 2) == std::vector<int>{4, 5, 6, 7}));
+    assert((run({1, 2, 3}, 2, 5) == std::vector<int>{}));
+
+    { // Biggest
+        // 500 nodes in one long chain, the most LeetCode allows
+        std::vector<std::optional<int>> values = {0};
+        for (int i = 1; i < 500; ++i) {
+            values.push_back(null);
+            values.push_back(i);
+        }
+        assert((run(values, 250, 100) == std::vector<int>{150, 350}));
+    }
+
+    { // Biggest end to end
+        std::vector<std::optional<int>> values = {0};
+        for (int i = 1; i < 500; ++i) {
+            values.push_back(null);
+            values.push_back(i);
+        }
+        assert((run(values, 499, 499) == std::vector<int>{0}));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

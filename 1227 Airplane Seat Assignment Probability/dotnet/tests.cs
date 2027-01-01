@@ -17,4 +17,12 @@ public class Tests
         Assert.Equal(0.5, test.NthPersonGetsNthSeat(3), 5);
         Assert.Equal(0.5, test.NthPersonGetsNthSeat(100000), 5);
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(0.5, test.NthPersonGetsNthSeat(10), 5);
+        Assert.Equal(0.5, test.NthPersonGetsNthSeat(99999), 5);
+    }
 }

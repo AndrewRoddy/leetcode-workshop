@@ -17,3 +17,9 @@ test("edges", () => {
     assert.ok(isClose(calcEquation([["a", "b"], ["c", "d"]], [2, 4], [["a", "d"], ["d", "c"]]), [-1, 0.25])); // Two groups that never meet
     assert.ok(isClose(calcEquation([["a", "b"], ["c", "b"], ["c", "d"]], [2, 4, 8], [["a", "d"], ["d", "a"]]), [4, 0.25]));
 });
+
+test("more edges", () => {
+    assert.ok(isClose(calcEquation([["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"]], [2, 2, 2, 2], [["a", "e"], ["e", "a"], ["b", "d"]]), [16, 0.0625, 4])); // Four steps
+    assert.ok(isClose(calcEquation([["a", "b"]], [4], [["b", "b"], ["c", "c"]]), [1, -1])); // Only a known name divided by itself is 1
+    assert.ok(isClose(calcEquation([["a", "b"], ["a", "c"]], [2, 8], [["b", "c"], ["c", "b"]]), [4, 0.25])); // Has to go through a
+});

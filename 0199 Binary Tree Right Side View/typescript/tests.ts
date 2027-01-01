@@ -14,3 +14,16 @@ test("edges", () => {
     assert.deepEqual(rightSideView(makeTree([1, 2])), [1, 2]);
     assert.deepEqual(rightSideView(makeTree([1, 2, 3, 4, 5])), [1, 3, 5]);
 });
+
+test("more edges", () => {
+    assert.deepEqual(rightSideView(makeTree([1, 2, 3, null, 5, null, null, 6])), [1, 3, 5, 6]); // The left side goes deeper
+    assert.deepEqual(rightSideView(makeTree([1, 2, null, null, 3])), [1, 2, 3]);
+});
+
+test("biggest", () => {
+    // 100 nodes going down the left side, the most LeetCode allows
+    const values: (number | null)[] = [0];
+    for (let i = 1; i < 100; i++) values.push(i, null);
+    const expected = Array.from({ length: 100 }, (_, i) => i);
+    assert.deepEqual(rightSideView(makeTree(values)), expected);
+});

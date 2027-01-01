@@ -25,4 +25,33 @@ public class Tests
         Assert.Equal(Sorted(new int[] { 1, 1 }), Sorted(test.Intersect([1, 1, 1], [1, 1])));
         Assert.Equal(Sorted(new int[] { 2, 10, 10 }), Sorted(test.Intersect([10, 2, 10], [10, 10, 2])));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(Sorted(new int[] { 2, 3 }), Sorted(test.Intersect([1, 2, 2, 3], [2, 3, 3])));
+    }
+
+    [Fact]
+    public void Biggest()
+    {
+        var test = new Solution();
+        // 1000 numbers each, the most LeetCode allows, in opposite orders
+        int[] nums1 = Enumerable.Range(0, 1000).ToArray();
+        int[] nums2 = Enumerable.Range(0, 1000).Select(i => 999 - i).ToArray();
+        int[] expected = Enumerable.Range(0, 1000).ToArray();
+        Assert.Equal(Sorted(expected), Sorted(test.Intersect(nums1, nums2)));
+    }
+
+    [Fact]
+    public void ManyRepeats()
+    {
+        var test = new Solution();
+        // 100 of each digit, and 50 of each digit up to 4
+        int[] nums1 = Enumerable.Range(0, 1000).Select(i => i % 10).ToArray();
+        int[] nums2 = Enumerable.Range(0, 250).Select(i => i % 5).ToArray();
+        int[] expected = Enumerable.Range(0, 250).Select(i => i / 50).ToArray();
+        Assert.Equal(Sorted(expected), Sorted(test.Intersect(nums1, nums2)));
+    }
 }

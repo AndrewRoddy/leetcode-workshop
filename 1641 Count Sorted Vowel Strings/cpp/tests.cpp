@@ -13,5 +13,9 @@ int main() {
     assert(test.countVowelStrings(3) == 35);
     assert(test.countVowelStrings(50) == 316251); // The largest n
 
+    assert(test.countVowelStrings(4) == 70);
+    assert(test.countVowelStrings(10) == 1001);
+    assert(test.countVowelStrings(49) == 292825);
+
     std::cout << "All tests passed!" << std::endl;
 }

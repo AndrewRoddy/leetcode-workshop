@@ -23,3 +23,20 @@ def test_huge_amounts():
     assert bank.deposit(1, 1000000000000) is True
     assert bank.withdraw(1, 2000000000000) is True
     assert bank.withdraw(1, 1) is False
+
+
+def test_same_account():
+    bank = Bank([10, 100])
+    assert bank.transfer(1, 1, 10) is True  # To itself, so nothing changes
+    assert bank.withdraw(1, 11) is False
+    assert bank.withdraw(1, 10) is True
+    assert bank.transfer(1, 1, 1) is False  # Empty now
+
+
+def test_missing_accounts():
+    bank = Bank([10, 100])
+    assert bank.deposit(3, 5) is False  # Just past the last account
+    assert bank.transfer(3, 1, 0) is False
+    assert bank.transfer(1, 2, 11) is False
+    assert bank.withdraw(2, 101) is False  # The failed transfer didn't add anything
+    assert bank.withdraw(2, 100) is True  # The last account

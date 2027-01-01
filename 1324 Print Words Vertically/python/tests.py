@@ -13,3 +13,10 @@ def test_edges():
     assert test.printVertically("A") == ["A"]
     assert test.printVertically("HELLO") == ["H", "E", "L", "L", "O"]
     assert test.printVertically("A BC DEF") == ["ABD", " CE", "  F"]
+
+
+def test_more_edges():
+    test = Solution()
+    assert test.printVertically("AB C DEF") == ["ACD", "B E", "  F"]
+    assert test.printVertically("ABC D") == ["AD", "B", "C"]  # No spaces at the end
+    assert test.printVertically("A B C") == ["ABC"]

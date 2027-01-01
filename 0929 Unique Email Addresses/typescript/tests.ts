@@ -13,3 +13,9 @@ test("edges", () => {
     assert.equal(numUniqueEmails(["ab@x.y.com", "ab@xy.com"]), 2); // Dots matter in the domain
     assert.equal(numUniqueEmails(["a+b+c@x.com", "a+d@x.com"]), 1);
 });
+
+test("more edges", () => {
+    assert.equal(numUniqueEmails(["a.b.c@x.com", "abc@x.com"]), 1); // More than one dot
+    assert.equal(numUniqueEmails(["ab@c.com", "a@bc.com"]), 2); // The @ is in a different place
+    assert.equal(numUniqueEmails(["a+b.c@x.com", "a+@x.com", "a@x.com"]), 1);
+});

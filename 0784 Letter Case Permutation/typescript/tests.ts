@@ -17,3 +17,9 @@ test("edges", () => {
     assert.deepEqual(sorted(letterCasePermutation("C")), sorted(["c", "C"]));
     assert.deepEqual(sorted(letterCasePermutation("Ab")), sorted(["ab", "aB", "Ab", "AB"]));
 });
+
+test("more edges", () => {
+    assert.deepEqual(sorted(letterCasePermutation("Z9z")), sorted(["Z9Z", "Z9z", "z9Z", "z9z"]));
+    assert.deepEqual(sorted(letterCasePermutation("abc")), sorted(["ABC", "ABc", "AbC", "Abc", "aBC", "aBc", "abC", "abc"]));
+    assert.deepEqual(sorted(letterCasePermutation("0")), sorted(["0"]));
+});

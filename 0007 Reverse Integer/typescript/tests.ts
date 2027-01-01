@@ -19,3 +19,12 @@ test("too big", () => {
     assert.equal(reverse(2 ** 31 - 1), 0);
     assert.equal(reverse(-(2 ** 31)), 0);
 });
+
+test("more edges", () => {
+    assert.equal(reverse(-10), -1);
+    assert.equal(reverse(1000000003), 0); // 3000000001 is too big
+    assert.equal(reverse(1463847412), 2147483641); // Just fits
+    assert.equal(reverse(-1463847412), -2147483641);
+    assert.equal(reverse(-1563847412), 0);
+    assert.equal(reverse(900000), 9);
+});

@@ -20,5 +20,9 @@ int main() {
     assert(run({"ab@x.y.com", "ab@xy.com"}) == 2); // Dots matter in the domain
     assert(run({"a+b+c@x.com", "a+d@x.com"}) == 1);
 
+    assert(run({"a.b.c@x.com", "abc@x.com"}) == 1); // More than one dot
+    assert(run({"ab@c.com", "a@bc.com"}) == 2); // The @ is in a different place
+    assert(run({"a+b.c@x.com", "a+@x.com", "a@x.com"}) == 1);
+
     std::cout << "All tests passed!" << std::endl;
 }

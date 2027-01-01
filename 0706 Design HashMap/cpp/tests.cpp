@@ -37,5 +37,23 @@ int main() {
         assert(map.get(10001) == 30);
     }
 
+    { // Biggest
+        // 3000 keys, spread over the whole range. Then half of them are removed
+        MyHashMap map;
+        for (int i = 0; i < 3000; ++i) map.put(i * 331, i);
+        for (int i = 0; i < 3000; i += 2) map.remove(i * 331);
+        for (int i = 0; i < 3000; ++i) assert(map.get(i * 331) == (i % 2 == 0 ? -1 : i));
+    }
+
+    { // Put back
+        MyHashMap map;
+        map.put(3, 4);
+        map.remove(3);
+        map.put(3, 5);
+        assert(map.get(3) == 5);
+        map.put(3, 0);
+        assert(map.get(3) == 0); // A 0 isn't the same as missing
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

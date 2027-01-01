@@ -15,5 +15,9 @@ int main() {
     assert(test.numTilePossibilities("AAAAAAA") == 7);
     assert(test.numTilePossibilities("ABCDEFG") == 13699); // All different
 
+    assert(test.numTilePossibilities("AABB") == 18);
+    assert(test.numTilePossibilities("ABC") == 15);
+    assert(test.numTilePossibilities("AAABBBC") == 447);
+
     std::cout << "All tests passed!" << std::endl;
 }

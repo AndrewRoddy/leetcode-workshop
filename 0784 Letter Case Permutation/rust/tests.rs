@@ -18,3 +18,10 @@ fn edges() {
     assert_eq!(sorted(Solution::letter_case_permutation("C".to_string())), sorted(vec!["c", "C"]));
     assert_eq!(sorted(Solution::letter_case_permutation("Ab".to_string())), sorted(vec!["ab", "aB", "Ab", "AB"]));
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(sorted(Solution::letter_case_permutation("Z9z".to_string())), sorted(vec!["Z9Z", "Z9z", "z9Z", "z9z"]));
+    assert_eq!(sorted(Solution::letter_case_permutation("abc".to_string())), sorted(vec!["ABC", "ABc", "AbC", "Abc", "aBC", "aBc", "abC", "abc"]));
+    assert_eq!(sorted(Solution::letter_case_permutation("0".to_string())), sorted(vec!["0"]));
+}

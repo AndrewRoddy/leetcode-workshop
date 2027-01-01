@@ -14,3 +14,11 @@ test("edges", () => {
     assert.equal(longestCommonPrefix(["same", "same", "same"]), "same");
     assert.equal(longestCommonPrefix(["cir", "car"]), "c");
 });
+
+test("more edges", () => {
+    assert.equal(longestCommonPrefix(["xab", "yab"]), ""); // They share an end, not a start
+    assert.equal(longestCommonPrefix(["abcd", "ab", "abce"]), "ab");
+    assert.equal(longestCommonPrefix(["abab", "aba", "abc"]), "ab");
+    assert.equal(longestCommonPrefix(["flower", "flower", "flowed"]), "flowe");
+    assert.equal(longestCommonPrefix(["a", ""]), "");
+});

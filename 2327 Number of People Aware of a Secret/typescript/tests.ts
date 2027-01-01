@@ -18,3 +18,10 @@ test("nobody forgets", () => {
     for (let day = 2; day <= 1000; day++) expected = (expected * 2) % 1_000_000_007;
     assert.equal(peopleAwareOfSecret(1000, 1, 1000), expected);
 });
+
+test("more edges", () => {
+    assert.equal(peopleAwareOfSecret(2, 1, 2), 2);
+    assert.equal(peopleAwareOfSecret(10, 3, 5), 5);
+    assert.equal(peopleAwareOfSecret(1000, 500, 1000), 501);
+    assert.equal(peopleAwareOfSecret(1000, 1, 2), 2);
+});

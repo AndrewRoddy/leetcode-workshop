@@ -21,3 +21,11 @@ fn nobody_forgets() {
     }
     assert_eq!(Solution::people_aware_of_secret(1000, 1, 1000) as i64, expected);
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::people_aware_of_secret(2, 1, 2), 2);
+    assert_eq!(Solution::people_aware_of_secret(10, 3, 5), 5);
+    assert_eq!(Solution::people_aware_of_secret(1000, 500, 1000), 501);
+    assert_eq!(Solution::people_aware_of_secret(1000, 1, 2), 2);
+}

@@ -19,4 +19,30 @@ public class Tests
         Assert.Equal(27, test.MaxSumAfterPartitioning([1, 2, 9], 3)); // One section
         Assert.Equal(0, test.MaxSumAfterPartitioning([0, 0], 2));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(30, test.MaxSumAfterPartitioning([10, 9, 3, 2], 2)); // Two groups of two
+        Assert.Equal(36, test.MaxSumAfterPartitioning([9, 1, 1, 9], 3)); // The big ones go at the ends of different groups
+    }
+
+    [Fact]
+    public void Biggest()
+    {
+        var test = new Solution();
+        // 500 numbers, the most LeetCode allows. Too slow without saving earlier answers
+        int[] arr = Enumerable.Range(0, 500).Select(i => 1000).ToArray();
+        Assert.Equal(500000, test.MaxSumAfterPartitioning(arr, 10));
+    }
+
+    [Fact]
+    public void OneSection()
+    {
+        var test = new Solution();
+        // Everything becomes the last number
+        int[] arr = Enumerable.Range(0, 500).Select(i => i + 1).ToArray();
+        Assert.Equal(250000, test.MaxSumAfterPartitioning(arr, 500));
+    }
 }

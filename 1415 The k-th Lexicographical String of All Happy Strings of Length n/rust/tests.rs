@@ -14,3 +14,12 @@ fn edges() {
     assert_eq!(Solution::get_happy_string(2, 6), "cb"); // The last one
     assert_eq!(Solution::get_happy_string(10, 100), "abacbabacb");
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::get_happy_string(3, 1), "aba");
+    assert_eq!(Solution::get_happy_string(3, 12), "cbc"); // The last one
+    assert_eq!(Solution::get_happy_string(3, 13), ""); // Just past the last one
+    assert_eq!(Solution::get_happy_string(3, 5), "bab"); // The first one that starts with b
+    assert_eq!(Solution::get_happy_string(10, 1), "ababababab");
+}

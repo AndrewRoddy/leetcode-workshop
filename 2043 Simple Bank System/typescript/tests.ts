@@ -25,3 +25,20 @@ test("huge amounts", () => {
     assert.equal(bank.withdraw(1, 2000000000000), true);
     assert.equal(bank.withdraw(1, 1), false);
 });
+
+test("same account", () => {
+    const bank = new Bank([10, 100]);
+    assert.equal(bank.transfer(1, 1, 10), true); // To itself, so nothing changes
+    assert.equal(bank.withdraw(1, 11), false);
+    assert.equal(bank.withdraw(1, 10), true);
+    assert.equal(bank.transfer(1, 1, 1), false); // Empty now
+});
+
+test("missing accounts", () => {
+    const bank = new Bank([10, 100]);
+    assert.equal(bank.deposit(3, 5), false); // Just past the last account
+    assert.equal(bank.transfer(3, 1, 0), false);
+    assert.equal(bank.transfer(1, 2, 11), false);
+    assert.equal(bank.withdraw(2, 101), false); // The failed transfer didn't add anything
+    assert.equal(bank.withdraw(2, 100), true); // The last account
+});

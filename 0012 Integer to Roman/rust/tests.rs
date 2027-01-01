@@ -17,3 +17,15 @@ fn edges() {
     assert_eq!(Solution::int_to_roman(3888), "MMMDCCCLXXXVIII"); // The longest one
     assert_eq!(Solution::int_to_roman(3999), "MMMCMXCIX");
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::int_to_roman(9), "IX");
+    assert_eq!(Solution::int_to_roman(40), "XL");
+    assert_eq!(Solution::int_to_roman(90), "XC");
+    assert_eq!(Solution::int_to_roman(400), "CD");
+    assert_eq!(Solution::int_to_roman(900), "CM");
+    assert_eq!(Solution::int_to_roman(500), "D");
+    assert_eq!(Solution::int_to_roman(2025), "MMXXV");
+    assert_eq!(Solution::int_to_roman(1666), "MDCLXVI"); // One of each
+}

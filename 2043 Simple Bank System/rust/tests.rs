@@ -26,3 +26,22 @@ fn huge_amounts() {
     assert_eq!(bank.withdraw(1, 2000000000000), true);
     assert_eq!(bank.withdraw(1, 1), false);
 }
+
+#[test]
+fn same_account() {
+    let mut bank = Bank::new(vec![10, 100]);
+    assert_eq!(bank.transfer(1, 1, 10), true); // To itself, so nothing changes
+    assert_eq!(bank.withdraw(1, 11), false);
+    assert_eq!(bank.withdraw(1, 10), true);
+    assert_eq!(bank.transfer(1, 1, 1), false); // Empty now
+}
+
+#[test]
+fn missing_accounts() {
+    let mut bank = Bank::new(vec![10, 100]);
+    assert_eq!(bank.deposit(3, 5), false); // Just past the last account
+    assert_eq!(bank.transfer(3, 1, 0), false);
+    assert_eq!(bank.transfer(1, 2, 11), false);
+    assert_eq!(bank.withdraw(2, 101), false); // The failed transfer didn't add anything
+    assert_eq!(bank.withdraw(2, 100), true); // The last account
+}

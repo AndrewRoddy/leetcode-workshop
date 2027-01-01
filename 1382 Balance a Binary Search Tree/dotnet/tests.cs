@@ -38,4 +38,33 @@ public class Tests
         Assert.True(IsValid(test.BalanceBST(Tree.Make([5, 4, null, 3, null, 2, null, 1])), [1, 2, 3, 4, 5]));
         Assert.True(IsValid(test.BalanceBST(Tree.Make([1, null, 7, 2, null, null, 6, 3, null, null, 5, 4])), [1, 2, 3, 4, 5, 6, 7])); // Zigzags down
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.True(IsValid(test.BalanceBST(Tree.Make([4, 3, null, 2, null, 1])), [1, 2, 3, 4]));
+    }
+
+    [Fact]
+    public void LongChain()
+    {
+        var test = new Solution();
+        var valuesList = new List<int?> { 1 };
+        for (int i = 1; i < 1000; i++) valuesList.AddRange([null, i + 1]);
+        int?[] values = valuesList.ToArray();
+        int[] expected = Enumerable.Range(0, 1000).Select(i => i + 1).ToArray();
+        Assert.True(IsValid(test.BalanceBST(Tree.Make(values)), expected));
+    }
+
+    [Fact]
+    public void LongChainLeft()
+    {
+        var test = new Solution();
+        var valuesList = new List<int?> { 1000 };
+        for (int i = 1; i < 1000; i++) valuesList.AddRange([1000 - i, null]);
+        int?[] values = valuesList.ToArray();
+        int[] expected = Enumerable.Range(0, 1000).Select(i => i + 1).ToArray();
+        Assert.True(IsValid(test.BalanceBST(Tree.Make(values)), expected));
+    }
 }

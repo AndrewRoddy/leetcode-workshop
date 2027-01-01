@@ -19,4 +19,22 @@ public class Tests
         Assert.Equal(6, test.MinPathSum([[1], [2], [3]])); // One column
         Assert.Equal(5, test.MinPathSum([[1, 1, 9], [9, 1, 9], [9, 1, 1]]));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(6, test.MinPathSum([[1, 2, 1], [1, 9, 1], [1, 9, 1]])); // Down looks better at first
+        Assert.Equal(0, test.MinPathSum([[0, 0], [0, 0]]));
+        Assert.Equal(3, test.MinPathSum([[1, 2], [1, 1]]));
+    }
+
+    [Fact]
+    public void Biggest()
+    {
+        var test = new Solution();
+        // 200 by 200, the most LeetCode allows. Too slow without saving earlier answers
+        int[][] grid = Enumerable.Range(0, 200).Select(_ => Enumerable.Repeat(1, 200).ToArray()).ToArray();
+        Assert.Equal(399, test.MinPathSum(grid));
+    }
 }

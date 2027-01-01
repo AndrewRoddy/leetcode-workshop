@@ -15,3 +15,26 @@ def test_edges():
     assert list_values(test.sortList(make_list([2, 1]))) == [1, 2]
     assert list_values(test.sortList(make_list([3, 1, 3, 1, 2]))) == [1, 1, 2, 3, 3]  # Repeats
     assert list_values(test.sortList(make_list([5, 4, 3, 2, 1]))) == [1, 2, 3, 4, 5]
+
+
+def test_more_edges():
+    test = Solution()
+    assert list_values(test.sortList(make_list([0, -1, 0, -2]))) == [-2, -1, 0, 0]
+    assert list_values(test.sortList(make_list([1, 2, 3]))) == [1, 2, 3]  # Already sorted
+
+
+def test_biggest():
+    test = Solution()
+    # 50,000 nodes, the most LeetCode allows, in the opposite order
+    # Comparing every pair takes over a billion steps
+    values = [50000 - i for i in range(50000)]
+    expected = [i + 1 for i in range(50000)]
+    assert list_values(test.sortList(make_list(values))) == expected
+
+
+def test_biggest_repeats():
+    test = Solution()
+    # Only five different numbers
+    values = [i % 5 for i in range(50000)]
+    expected = [i // 10000 for i in range(50000)]
+    assert list_values(test.sortList(make_list(values))) == expected

@@ -20,3 +20,13 @@ fn too_big() {
     assert_eq!(Solution::reverse(i32::MAX), 0);
     assert_eq!(Solution::reverse(i32::MIN), 0);
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::reverse(-10), -1);
+    assert_eq!(Solution::reverse(1000000003), 0); // 3000000001 is too big
+    assert_eq!(Solution::reverse(1463847412), 2147483641); // Just fits
+    assert_eq!(Solution::reverse(-1463847412), -2147483641);
+    assert_eq!(Solution::reverse(-1563847412), 0);
+    assert_eq!(Solution::reverse(900000), 9);
+}

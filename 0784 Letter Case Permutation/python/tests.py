@@ -12,3 +12,10 @@ def test_edges():
     assert sorted(test.letterCasePermutation("12345")) == sorted(["12345"])  # No letters
     assert sorted(test.letterCasePermutation("C")) == sorted(["c", "C"])
     assert sorted(test.letterCasePermutation("Ab")) == sorted(["ab", "aB", "Ab", "AB"])
+
+
+def test_more_edges():
+    test = Solution()
+    assert sorted(test.letterCasePermutation("Z9z")) == sorted(["Z9Z", "Z9z", "z9Z", "z9z"])
+    assert sorted(test.letterCasePermutation("abc")) == sorted(["ABC", "ABc", "AbC", "Abc", "aBC", "aBc", "abC", "abc"])
+    assert sorted(test.letterCasePermutation("0")) == sorted(["0"])

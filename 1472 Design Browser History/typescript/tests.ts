@@ -32,3 +32,22 @@ test("visit after going back", () => {
     assert.equal(history.back(1), "a.com");
     assert.equal(history.forward(9), "d.com"); // b.com and c.com are gone
 });
+
+// A different address for every number
+function site(i: number): string {
+    const letters = "abcdefghijklmnopqrstuvwxyz";
+    return letters.charAt(Math.floor(i / 26)) + letters.charAt(i % 26) + ".com";
+}
+
+test("many pages", () => {
+    // 100 pages after the first, like aa.com and ab.com
+    const history = new BrowserHistory("home.com");
+    for (let i = 0; i < 100; i++) history.visit(site(i));
+    assert.equal(history.back(1), site(98));
+    assert.equal(history.back(99), "home.com");
+    assert.equal(history.forward(50), site(49));
+    history.visit("new.com");
+    assert.equal(history.forward(100), "new.com");
+    assert.equal(history.back(1), site(49));
+    assert.equal(history.back(100), "home.com");
+});

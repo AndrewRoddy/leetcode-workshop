@@ -17,5 +17,10 @@ int main() {
     for (int day = 2; day <= 1000; ++day) expected = expected * 2 % 1000000007;
     assert(test.peopleAwareOfSecret(1000, 1, 1000) == expected);
 
+    assert(test.peopleAwareOfSecret(2, 1, 2) == 2);
+    assert(test.peopleAwareOfSecret(10, 3, 5) == 5);
+    assert(test.peopleAwareOfSecret(1000, 500, 1000) == 501);
+    assert(test.peopleAwareOfSecret(1000, 1, 2) == 2);
+
     std::cout << "All tests passed!" << std::endl;
 }

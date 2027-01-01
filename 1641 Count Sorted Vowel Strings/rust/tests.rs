@@ -12,3 +12,10 @@ fn edges() {
     assert_eq!(Solution::count_vowel_strings(3), 35);
     assert_eq!(Solution::count_vowel_strings(50), 316251); // The largest n
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::count_vowel_strings(4), 70);
+    assert_eq!(Solution::count_vowel_strings(10), 1001);
+    assert_eq!(Solution::count_vowel_strings(49), 292825);
+}

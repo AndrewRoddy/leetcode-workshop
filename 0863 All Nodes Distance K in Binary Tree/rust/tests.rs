@@ -34,3 +34,29 @@ fn edges() {
     assert_eq!(run("[0,1,null,3,2]", 2, 1), vec![1]);
     assert_eq!(run("[1,2,null,3]", 1, 2), vec![3]);
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(run("[1,2,3,4,5,6,7]", 2, 3), vec![6, 7]); // Up through the root and back down
+    assert_eq!(run("[1,2,3,4,5,6,7]", 1, 2), vec![4, 5, 6, 7]);
+    assert_eq!(run("[1,2,3]", 2, 5), Vec::<i32>::new());
+}
+
+#[test]
+fn biggest() {
+    // 500 nodes in one long chain, the most LeetCode allows
+    let mut values = "0".to_string();
+    for i in 1..500 {
+        values += &format!(",null,{i}");
+    }
+    assert_eq!(run(&values, 250, 100), vec![150, 350]);
+}
+
+#[test]
+fn biggest_end_to_end() {
+    let mut values = "0".to_string();
+    for i in 1..500 {
+        values += &format!(",null,{i}");
+    }
+    assert_eq!(run(&values, 499, 499), vec![0]);
+}

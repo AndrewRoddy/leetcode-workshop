@@ -17,3 +17,9 @@ test("edges", () => {
     assert.deepEqual(sorted(allPathsSourceTarget([[1], [], []])), sorted([])); // Can't reach the end
     assert.deepEqual(sorted(allPathsSourceTarget([[1, 2, 3], [2], [3], []])), sorted([[0, 1, 2, 3], [0, 2, 3], [0, 3]]));
 });
+
+test("more edges", () => {
+    assert.deepEqual(sorted(allPathsSourceTarget([[2], [], [1]])), sorted([[0, 2]])); // The path ends at 2, even though 2 leads to 1
+    assert.deepEqual(sorted(allPathsSourceTarget([[2], [2], []])), sorted([[0, 2]]));
+    assert.deepEqual(sorted(allPathsSourceTarget([[1, 2], [3], [3], [4], []])), sorted([[0, 1, 3, 4], [0, 2, 3, 4]]));
+});

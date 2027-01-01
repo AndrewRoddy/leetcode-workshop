@@ -14,3 +14,11 @@ fn edges() {
     assert_eq!(Solution::remove_duplicates("abccba".to_string()), "");
     assert_eq!(Solution::remove_duplicates("abc".to_string()), "abc");
 }
+
+#[test]
+fn biggest() {
+    // About 100,000 letters, the most LeetCode allows. Everything between z and y cancels out from the middle
+    // Starting over after every removal takes billions of steps
+    let text = format!("z{}{}y", "ab".repeat(24999), "ba".repeat(24999));
+    assert_eq!(Solution::remove_duplicates(text), "zy");
+}

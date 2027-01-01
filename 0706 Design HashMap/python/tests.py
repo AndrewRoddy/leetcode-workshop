@@ -32,3 +32,24 @@ def test_possible_collisions():
     assert map.get(1) == 10
     assert map.get(1001) == -1
     assert map.get(10001) == 30
+
+
+def test_biggest():
+    # 3000 keys, spread over the whole range. Then half of them are removed
+    map = MyHashMap()
+    for i in range(3000):
+        map.put(i * 331, i)
+    for i in range(0, 3000, 2):
+        map.remove(i * 331)
+    for i in range(3000):
+        assert map.get(i * 331) == (-1 if i % 2 == 0 else i)
+
+
+def test_put_back():
+    map = MyHashMap()
+    map.put(3, 4)
+    map.remove(3)
+    map.put(3, 5)
+    assert map.get(3) == 5
+    map.put(3, 0)
+    assert map.get(3) == 0  # A 0 isn't the same as missing

@@ -41,4 +41,27 @@ public class Tests
         Assert.Equal(10.0, system.GetAverageTime("A", "B"), 5);
         Assert.Equal(20.0, system.GetAverageTime("B", "A"), 5);
     }
+
+    [Fact]
+    public void SimilarNames()
+    {
+        // Both pairs look the same when joined together
+        var system = new UndergroundSystem();
+        system.CheckIn(1, "ab", 1);
+        system.CheckIn(2, "a", 1);
+        system.CheckOut(1, "c", 11);
+        system.CheckOut(2, "bc", 21);
+        Assert.Equal(10.0, system.GetAverageTime("ab", "c"), 5);
+        Assert.Equal(20.0, system.GetAverageTime("a", "bc"), 5);
+    }
+
+    [Fact]
+    public void ManyPeople()
+    {
+        // 5000 people who are all inside at the same time. Trips take 10001 to 15000
+        var system = new UndergroundSystem();
+        for (int i = 1; i <= 5000; i++) system.CheckIn(i, "A", i);
+        for (int i = 1; i <= 5000; i++) system.CheckOut(i, "B", 10000 + 2 * i);
+        Assert.Equal(12500.5, system.GetAverageTime("A", "B"), 5);
+    }
 }

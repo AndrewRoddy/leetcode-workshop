@@ -14,3 +14,9 @@ test("edges", () => {
     assert.equal(removeDuplicates("abccba"), "");
     assert.equal(removeDuplicates("abc"), "abc");
 });
+
+test("biggest", () => {
+    // About 100,000 letters, the most LeetCode allows. Everything between z and y cancels out from the middle
+    // Starting over after every removal takes billions of steps
+    assert.equal(removeDuplicates("z" + "ab".repeat(24999) + "ba".repeat(24999) + "y"), "zy");
+});

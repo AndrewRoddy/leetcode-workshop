@@ -14,3 +14,12 @@ def test_edges():
     assert test.getHappyString(2, 7) == ""  # Just past the last one
     assert test.getHappyString(2, 6) == "cb"  # The last one
     assert test.getHappyString(10, 100) == "abacbabacb"
+
+
+def test_more_edges():
+    test = Solution()
+    assert test.getHappyString(3, 1) == "aba"
+    assert test.getHappyString(3, 12) == "cbc"  # The last one
+    assert test.getHappyString(3, 13) == ""  # Just past the last one
+    assert test.getHappyString(3, 5) == "bab"  # The first one that starts with b
+    assert test.getHappyString(10, 1) == "ababababab"

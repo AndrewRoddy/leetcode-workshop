@@ -40,3 +40,28 @@ fn edges() {
     assert!(is_valid(&Solution::balance_bst(make_tree("[5,4,null,3,null,2,null,1]")), vec![1, 2, 3, 4, 5]));
     assert!(is_valid(&Solution::balance_bst(make_tree("[1,null,7,2,null,null,6,3,null,null,5,4]")), vec![1, 2, 3, 4, 5, 6, 7])); // Zigzags down
 }
+
+#[test]
+fn more_edges() {
+    assert!(is_valid(&Solution::balance_bst(make_tree("[4,3,null,2,null,1]")), vec![1, 2, 3, 4]));
+}
+
+#[test]
+fn long_chain() {
+    let mut values = "1".to_string();
+    for i in 1..1000 {
+        values += &format!(",null,{}", i + 1);
+    }
+    let expected: Vec<i32> = (0..1000).map(|i| i + 1).collect();
+    assert!(is_valid(&Solution::balance_bst(make_tree(&values)), expected));
+}
+
+#[test]
+fn long_chain_left() {
+    let mut values = "1000".to_string();
+    for i in 1..1000 {
+        values += &format!(",{},null", 1000 - i);
+    }
+    let expected: Vec<i32> = (0..1000).map(|i| i + 1).collect();
+    assert!(is_valid(&Solution::balance_bst(make_tree(&values)), expected));
+}

@@ -13,3 +13,21 @@ def test_edges():
     assert tree_values(test.bstToGst(make_tree([5]))) == [5]
     assert tree_values(test.bstToGst(make_tree([2, 1, 3]))) == [5, 6, 3]
     assert tree_values(test.bstToGst(make_tree([3, 2, None, 1]))) == [3, 5, None, 6]
+
+
+def test_more_edges():
+    test = Solution()
+    assert tree_values(test.bstToGst(make_tree([3, 2, None, 1]))) == [3, 5, None, 6]  # Only left sides
+    assert tree_values(test.bstToGst(make_tree([2, 0, 3, None, 1]))) == [5, 6, 3, None, 6]
+
+
+def test_biggest():
+    test = Solution()
+    # 100 nodes in one long chain, the most LeetCode allows
+    values = [1]
+    for i in range(1, 100):
+        values += [None, i + 1]
+    expected = [5050]
+    for i in range(1, 100):
+        expected += [None, (10100 - i * (i + 1)) // 2]
+    assert tree_values(test.bstToGst(make_tree(values))) == expected

@@ -23,5 +23,9 @@ int main() {
     assert((sorted(test.letterCasePermutation("C")) == sorted(std::vector<std::string>{"c", "C"})));
     assert((sorted(test.letterCasePermutation("Ab")) == sorted(std::vector<std::string>{"ab", "aB", "Ab", "AB"})));
 
+    assert((sorted(test.letterCasePermutation("Z9z")) == sorted(std::vector<std::string>{"Z9Z", "Z9z", "z9Z", "z9z"})));
+    assert((sorted(test.letterCasePermutation("abc")) == sorted(std::vector<std::string>{"ABC", "ABc", "AbC", "Abc", "aBC", "aBc", "abC", "abc"})));
+    assert((sorted(test.letterCasePermutation("0")) == sorted(std::vector<std::string>{"0"})));
+
     std::cout << "All tests passed!" << std::endl;
 }

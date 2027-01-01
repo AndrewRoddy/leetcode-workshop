@@ -24,4 +24,13 @@ public class Tests
         Assert.Equal(Sorted(new string[] { "c", "C" }), Sorted(test.LetterCasePermutation("C")));
         Assert.Equal(Sorted(new string[] { "ab", "aB", "Ab", "AB" }), Sorted(test.LetterCasePermutation("Ab")));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(Sorted(new string[] { "Z9Z", "Z9z", "z9Z", "z9z" }), Sorted(test.LetterCasePermutation("Z9z")));
+        Assert.Equal(Sorted(new string[] { "ABC", "ABc", "AbC", "Abc", "aBC", "aBc", "abC", "abc" }), Sorted(test.LetterCasePermutation("abc")));
+        Assert.Equal(Sorted(new string[] { "0" }), Sorted(test.LetterCasePermutation("0")));
+    }
 }

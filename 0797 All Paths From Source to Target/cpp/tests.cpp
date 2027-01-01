@@ -26,5 +26,9 @@ int main() {
     assert((sorted(run({{1}, {}, {}})) == sorted(std::vector<std::vector<int>>{}))); // Can't reach the end
     assert((sorted(run({{1, 2, 3}, {2}, {3}, {}})) == sorted(std::vector<std::vector<int>>{{0, 1, 2, 3}, {0, 2, 3}, {0, 3}})));
 
+    assert((sorted(run({{2}, {}, {1}})) == sorted(std::vector<std::vector<int>>{{0, 2}}))); // The path ends at 2, even though 2 leads to 1
+    assert((sorted(run({{2}, {2}, {}})) == sorted(std::vector<std::vector<int>>{{0, 2}})));
+    assert((sorted(run({{1, 2}, {3}, {3}, {4}, {}})) == sorted(std::vector<std::vector<int>>{{0, 1, 3, 4}, {0, 2, 3, 4}})));
+
     std::cout << "All tests passed!" << std::endl;
 }

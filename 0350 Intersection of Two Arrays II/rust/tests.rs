@@ -19,3 +19,27 @@ fn edges() {
     assert_eq!(sorted(Solution::intersect(vec![1, 1, 1], vec![1, 1])), sorted(vec![1, 1]));
     assert_eq!(sorted(Solution::intersect(vec![10, 2, 10], vec![10, 10, 2])), sorted(vec![2, 10, 10]));
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(sorted(Solution::intersect(vec![1, 2, 2, 3], vec![2, 3, 3])), sorted(vec![2, 3]));
+}
+
+#[test]
+fn biggest() {
+    // 1000 numbers each, the most LeetCode allows, in opposite orders
+    let nums1: Vec<i32> = (0..1000).collect();
+    let nums2: Vec<i32> = (0..1000).map(|i| 999 - i).collect();
+    let expected: Vec<i32> = (0..1000).collect();
+    // assert_eq would print both in full
+    assert!(sorted(Solution::intersect(nums1, nums2)) == sorted(expected));
+}
+
+#[test]
+fn many_repeats() {
+    // 100 of each digit, and 50 of each digit up to 4
+    let nums1: Vec<i32> = (0..1000).map(|i| i % 10).collect();
+    let nums2: Vec<i32> = (0..250).map(|i| i % 5).collect();
+    let expected: Vec<i32> = (0..250).map(|i| i / 50).collect();
+    assert_eq!(sorted(Solution::intersect(nums1, nums2)), sorted(expected));
+}

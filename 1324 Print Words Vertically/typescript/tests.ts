@@ -13,3 +13,9 @@ test("edges", () => {
     assert.deepEqual(printVertically("HELLO"), ["H", "E", "L", "L", "O"]);
     assert.deepEqual(printVertically("A BC DEF"), ["ABD", " CE", "  F"]);
 });
+
+test("more edges", () => {
+    assert.deepEqual(printVertically("AB C DEF"), ["ACD", "B E", "  F"]);
+    assert.deepEqual(printVertically("ABC D"), ["AD", "B", "C"]); // No spaces at the end
+    assert.deepEqual(printVertically("A B C"), ["ABC"]);
+});

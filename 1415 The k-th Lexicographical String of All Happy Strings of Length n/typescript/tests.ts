@@ -14,3 +14,11 @@ test("edges", () => {
     assert.equal(getHappyString(2, 6), "cb"); // The last one
     assert.equal(getHappyString(10, 100), "abacbabacb");
 });
+
+test("more edges", () => {
+    assert.equal(getHappyString(3, 1), "aba");
+    assert.equal(getHappyString(3, 12), "cbc"); // The last one
+    assert.equal(getHappyString(3, 13), ""); // Just past the last one
+    assert.equal(getHappyString(3, 5), "bab"); // The first one that starts with b
+    assert.equal(getHappyString(10, 1), "ababababab");
+});

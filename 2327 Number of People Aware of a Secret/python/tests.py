@@ -15,3 +15,11 @@ def test_share_once():
 def test_nobody_forgets():
     # Nobody forgets in time, so it doubles every day
     assert Solution().peopleAwareOfSecret(1000, 1, 1000) == pow(2, 999, 10**9 + 7)
+
+
+def test_more_edges():
+    test = Solution()
+    assert test.peopleAwareOfSecret(2, 1, 2) == 2
+    assert test.peopleAwareOfSecret(10, 3, 5) == 5
+    assert test.peopleAwareOfSecret(1000, 500, 1000) == 501
+    assert test.peopleAwareOfSecret(1000, 1, 2) == 2

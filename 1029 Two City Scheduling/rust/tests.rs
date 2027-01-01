@@ -12,3 +12,16 @@ fn edges() {
     assert_eq!(Solution::two_city_sched_cost(vec![vec![5, 5], vec![5, 5]]), 10);
     assert_eq!(Solution::two_city_sched_cost(vec![vec![515, 563], vec![451, 713], vec![537, 709], vec![343, 819], vec![855, 779], vec![457, 60], vec![650, 359], vec![631, 42]]), 3086);
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::two_city_sched_cost(vec![vec![1, 2], vec![1, 1000]]), 3); // Cheapest for both is A, so give it to the one who saves more
+    assert_eq!(Solution::two_city_sched_cost(vec![vec![10, 1], vec![10, 2], vec![10, 3], vec![10, 4]]), 23);
+}
+
+#[test]
+fn biggest() {
+    // 100 people, the most LeetCode allows. 2 * (1 + 2 + ... + 50)
+    let costs: Vec<Vec<i32>> = (0..100).map(|i| vec![i + 1, 100 - i]).collect();
+    assert_eq!(Solution::two_city_sched_cost(costs), 2550);
+}

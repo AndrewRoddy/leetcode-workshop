@@ -49,3 +49,13 @@ test("edges", () => {
     check([[2, 3], [1, 3], [1, 2]]);
     check([[2], [1, 3], [2, 4], [3]]); // A line
 });
+
+test("more edges", () => {
+    check([[2, 3, 4], [1], [1], [1]]); // All connected to the first one
+});
+
+test("biggest", () => {
+    // 100 nodes in one big circle, the most LeetCode allows
+    const node = Array.from({ length: 100 }, (_, i) => [(i + 99) % 100 + 1, (i + 1) % 100 + 1]);
+    check(node);
+});

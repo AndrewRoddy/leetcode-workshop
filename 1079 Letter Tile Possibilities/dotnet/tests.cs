@@ -20,4 +20,13 @@ public class Tests
         Assert.Equal(7, test.NumTilePossibilities("AAAAAAA"));
         Assert.Equal(13699, test.NumTilePossibilities("ABCDEFG")); // All different
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(18, test.NumTilePossibilities("AABB"));
+        Assert.Equal(15, test.NumTilePossibilities("ABC"));
+        Assert.Equal(447, test.NumTilePossibilities("AAABBBC"));
+    }
 }

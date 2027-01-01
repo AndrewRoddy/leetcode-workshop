@@ -26,4 +26,22 @@ public class Tests
         for (int i = 2; i <= 1000; i++) chain = new Node(i, [chain]);
         Assert.Equal(1000, new Solution().MaxDepth(chain));
     }
+
+    [Fact]
+    public void DeepestOnTheRight()
+    {
+        var test = new Solution();
+        // The deepest one isn't under the first child
+        var four = new Node(4, [new Node(5, [new Node(6)])]);
+        Assert.Equal(4, test.MaxDepth(new Node(1, [new Node(2), new Node(3), four])));
+    }
+
+    [Fact]
+    public void Widest()
+    {
+        var test = new Solution();
+        // 10,000 nodes, the most LeetCode allows. All but the first are on one level
+        var children = Enumerable.Range(0, 9999).Select(i => new Node(i)).ToArray();
+        Assert.Equal(2, test.MaxDepth(new Node(1, [.. children])));
+    }
 }

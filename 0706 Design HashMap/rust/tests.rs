@@ -35,3 +35,29 @@ fn possible_collisions() {
     assert_eq!(map.get(1001), -1);
     assert_eq!(map.get(10001), 30);
 }
+
+#[test]
+fn biggest() {
+    // 3000 keys, spread over the whole range. Then half of them are removed
+    let mut map = MyHashMap::new();
+    for i in 0..3000 {
+        map.put(i * 331, i);
+    }
+    for i in (0..3000).step_by(2) {
+        map.remove(i * 331);
+    }
+    for i in 0..3000 {
+        assert_eq!(map.get(i * 331), if i % 2 == 0 { -1 } else { i });
+    }
+}
+
+#[test]
+fn put_back() {
+    let mut map = MyHashMap::new();
+    map.put(3, 4);
+    map.remove(3);
+    map.put(3, 5);
+    assert_eq!(map.get(3), 5);
+    map.put(3, 0);
+    assert_eq!(map.get(3), 0); // A 0 isn't the same as missing
+}

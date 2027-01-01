@@ -13,3 +13,17 @@ test("edges", () => {
     assert.deepEqual(treeValues(bstToGst(makeTree([2, 1, 3]))), [5, 6, 3]);
     assert.deepEqual(treeValues(bstToGst(makeTree([3, 2, null, 1]))), [3, 5, null, 6]);
 });
+
+test("more edges", () => {
+    assert.deepEqual(treeValues(bstToGst(makeTree([3, 2, null, 1]))), [3, 5, null, 6]); // Only left sides
+    assert.deepEqual(treeValues(bstToGst(makeTree([2, 0, 3, null, 1]))), [5, 6, 3, null, 6]);
+});
+
+test("biggest", () => {
+    // 100 nodes in one long chain, the most LeetCode allows
+    const values: (number | null)[] = [1];
+    for (let i = 1; i < 100; i++) values.push(null, i + 1);
+    const expected: (number | null)[] = [5050];
+    for (let i = 1; i < 100; i++) expected.push(null, Math.floor((10100 - i * (i + 1)) / 2));
+    assert.deepEqual(treeValues(bstToGst(makeTree(values))), expected);
+});

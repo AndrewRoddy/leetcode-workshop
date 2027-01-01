@@ -19,4 +19,13 @@ public class Tests
         Assert.Equal(2, test.NumUniqueEmails(["ab@x.y.com", "ab@xy.com"])); // Dots matter in the domain
         Assert.Equal(1, test.NumUniqueEmails(["a+b+c@x.com", "a+d@x.com"]));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(1, test.NumUniqueEmails(["a.b.c@x.com", "abc@x.com"])); // More than one dot
+        Assert.Equal(2, test.NumUniqueEmails(["ab@c.com", "a@bc.com"])); // The @ is in a different place
+        Assert.Equal(1, test.NumUniqueEmails(["a+b.c@x.com", "a+@x.com", "a@x.com"]));
+    }
 }

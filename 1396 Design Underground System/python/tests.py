@@ -35,3 +35,24 @@ def test_both_directions():
     system.checkOut(1, "A", 40)
     assert system.getAverageTime("A", "B") == pytest.approx(10.0)
     assert system.getAverageTime("B", "A") == pytest.approx(20.0)
+
+
+def test_similar_names():
+    # Both pairs look the same when joined together
+    system = UndergroundSystem()
+    system.checkIn(1, "ab", 1)
+    system.checkIn(2, "a", 1)
+    system.checkOut(1, "c", 11)
+    system.checkOut(2, "bc", 21)
+    assert system.getAverageTime("ab", "c") == pytest.approx(10.0)
+    assert system.getAverageTime("a", "bc") == pytest.approx(20.0)
+
+
+def test_many_people():
+    # 5000 people who are all inside at the same time. Trips take 10001 to 15000
+    system = UndergroundSystem()
+    for i in range(1, 5001):
+        system.checkIn(i, "A", i)
+    for i in range(1, 5001):
+        system.checkOut(i, "B", 10000 + 2 * i)
+    assert system.getAverageTime("A", "B") == pytest.approx(12500.5)

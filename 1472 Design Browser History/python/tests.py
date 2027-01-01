@@ -30,3 +30,23 @@ def test_visit_after_going_back():
     assert history.forward(1) == "d.com"
     assert history.back(1) == "a.com"
     assert history.forward(9) == "d.com"  # b.com and c.com are gone
+
+
+def site(i):
+    """A different address for every number"""
+    letters = "abcdefghijklmnopqrstuvwxyz"
+    return letters[i // 26] + letters[i % 26] + ".com"
+
+
+def test_many_pages():
+    # 100 pages after the first, like aa.com and ab.com
+    history = BrowserHistory("home.com")
+    for i in range(100):
+        history.visit(site(i))
+    assert history.back(1) == site(98)
+    assert history.back(99) == "home.com"
+    assert history.forward(50) == site(49)
+    history.visit("new.com")
+    assert history.forward(100) == "new.com"
+    assert history.back(1) == site(49)
+    assert history.back(100) == "home.com"

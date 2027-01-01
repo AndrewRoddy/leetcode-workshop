@@ -14,3 +14,25 @@ def test_edges():
     assert test.searchInsert([1], 1) == 0
     assert test.searchInsert([1], 2) == 1
     assert test.searchInsert([-5, -2, 0, 4, 9], 4) == 3
+
+
+def test_more_edges():
+    test = Solution()
+    assert test.searchInsert([1, 3], 2) == 1
+    assert test.searchInsert([1, 3, 5], 1) == 0
+    assert test.searchInsert([1, 3, 5], 5) == 2
+    assert test.searchInsert([-10000, 10000], 0) == 1
+
+
+def test_biggest():
+    test = Solution()
+    # 10,000 numbers, the most LeetCode allows
+    nums = [i * 2 - 10000 for i in range(10000)]
+    assert test.searchInsert(nums, 9998) == 9999
+
+
+def test_biggest_missing():
+    test = Solution()
+    # 1 isn't there, but it would go right after the 0
+    nums = [i * 2 - 10000 for i in range(10000)]
+    assert test.searchInsert(nums, 1) == 5001

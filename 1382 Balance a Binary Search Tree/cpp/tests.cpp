@@ -38,5 +38,29 @@ int main() {
     assert(isValid(test.balanceBST(makeTree({5, 4, null, 3, null, 2, null, 1})), {1, 2, 3, 4, 5}));
     assert(isValid(test.balanceBST(makeTree({1, null, 7, 2, null, null, 6, 3, null, null, 5, 4})), {1, 2, 3, 4, 5, 6, 7})); // Zigzags down
 
+    assert(isValid(test.balanceBST(makeTree({4, 3, null, 2, null, 1})), {1, 2, 3, 4}));
+
+    { // Long chain
+        std::vector<std::optional<int>> values = {1};
+        for (int i = 1; i < 1000; ++i) {
+            values.push_back(null);
+            values.push_back(i + 1);
+        }
+        std::vector<int> expected;
+        for (int i = 0; i < 1000; ++i) expected.push_back(i + 1);
+        assert(isValid(test.balanceBST(makeTree(values)), expected));
+    }
+
+    { // Long chain left
+        std::vector<std::optional<int>> values = {1000};
+        for (int i = 1; i < 1000; ++i) {
+            values.push_back(1000 - i);
+            values.push_back(null);
+        }
+        std::vector<int> expected;
+        for (int i = 0; i < 1000; ++i) expected.push_back(i + 1);
+        assert(isValid(test.balanceBST(makeTree(values)), expected));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

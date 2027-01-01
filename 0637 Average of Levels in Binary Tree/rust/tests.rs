@@ -18,3 +18,18 @@ fn edges() {
     assert!(is_close(Solution::average_of_levels(make_tree("[1,-1,-2]")), vec![1.0, -1.5]));
     assert!(is_close(Solution::average_of_levels(make_tree("[1,2147483647,2147483647]")), vec![1.0, 2147483647.0])); // The sum doesn't fit in 32 bits
 }
+
+#[test]
+fn big() {
+    // A full tree with 13 levels and 8191 nodes, close to LeetCode's limit of 10000
+    // Each level goes from its first number to one less than double that, like 4 to 7
+    let counting: Vec<String> = (1..=8191).map(|i| i.to_string()).collect();
+    let averages = (0..13).map(|level| 2f64.powi(level)).map(|first| (first + first * 2.0 - 1.0) / 2.0).collect();
+    assert!(is_close(Solution::average_of_levels(make_tree(&counting.join(","))), averages));
+
+    // The biggest and smallest values allowed, which need more than 32 bits to add up
+    let biggest = ["2147483647"; 8191].join(",");
+    let smallest = ["-2147483648"; 8191].join(",");
+    assert!(is_close(Solution::average_of_levels(make_tree(&biggest)), vec![2147483647.0; 13]));
+    assert!(is_close(Solution::average_of_levels(make_tree(&smallest)), vec![-2147483648.0; 13]));
+}

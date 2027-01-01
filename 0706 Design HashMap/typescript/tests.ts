@@ -34,3 +34,21 @@ test("possible collisions", () => {
     assert.equal(map.get(1001), -1);
     assert.equal(map.get(10001), 30);
 });
+
+test("biggest", () => {
+    // 3000 keys, spread over the whole range. Then half of them are removed
+    const map = new MyHashMap();
+    for (let i = 0; i < 3000; i++) map.put(i * 331, i);
+    for (let i = 0; i < 3000; i += 2) map.remove(i * 331);
+    for (let i = 0; i < 3000; i++) assert.equal(map.get(i * 331), i % 2 === 0 ? -1 : i);
+});
+
+test("put back", () => {
+    const map = new MyHashMap();
+    map.put(3, 4);
+    map.remove(3);
+    map.put(3, 5);
+    assert.equal(map.get(3), 5);
+    map.put(3, 0);
+    assert.equal(map.get(3), 0); // A 0 isn't the same as missing
+});

@@ -16,3 +16,9 @@ fn edges() {
     assert!(is_close(Solution::nth_person_gets_nth_seat(3), 0.5));
     assert!(is_close(Solution::nth_person_gets_nth_seat(100000), 0.5));
 }
+
+#[test]
+fn more_edges() {
+    assert!(is_close(Solution::nth_person_gets_nth_seat(10), 0.5));
+    assert!(is_close(Solution::nth_person_gets_nth_seat(99999), 0.5));
+}

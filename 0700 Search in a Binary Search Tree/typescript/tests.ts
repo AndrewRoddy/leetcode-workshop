@@ -14,3 +14,11 @@ test("edges", () => {
     assert.deepEqual(treeValues(searchBST(makeTree([4, 2, 7, 1, 3]), 4)), [4, 2, 7, 1, 3]); // The root itself
     assert.deepEqual(treeValues(searchBST(makeTree([10, 5, 15, null, 8, 12]), 12)), [12]);
 });
+
+test("biggest", () => {
+    // 5000 nodes in one long chain to the right, the most LeetCode allows
+    const chain: (number | null)[] = [1];
+    for (let i = 2; i <= 5000; i++) chain.push(null, i);
+    assert.deepEqual(treeValues(searchBST(makeTree(chain), 5000)), [5000]);
+    assert.deepEqual(treeValues(searchBST(makeTree(chain), 5001)), []);
+});

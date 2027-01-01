@@ -56,4 +56,18 @@ public class Tests
         Check([[2, 3], [1, 3], [1, 2]]);
         Check([[2], [1, 3], [2, 4], [3]]); // A line
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        Check([[2, 3, 4], [1], [1], [1]]); // All connected to the first one
+    }
+
+    [Fact]
+    public void Biggest()
+    {
+        // 100 nodes in one big circle, the most LeetCode allows
+        int[][] node = Enumerable.Range(0, 100).Select(i => new int[] { (i + 99) % 100 + 1, (i + 1) % 100 + 1 }).ToArray();
+        Check(node);
+    }
 }

@@ -12,3 +12,9 @@ test("edges", () => {
     assert.equal(countVowelStrings(3), 35);
     assert.equal(countVowelStrings(50), 316251); // The largest n
 });
+
+test("more edges", () => {
+    assert.equal(countVowelStrings(4), 70);
+    assert.equal(countVowelStrings(10), 1001);
+    assert.equal(countVowelStrings(49), 292825);
+});

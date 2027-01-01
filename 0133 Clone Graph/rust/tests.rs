@@ -54,3 +54,15 @@ fn edges() {
     check(vec![vec![2, 3], vec![1, 3], vec![1, 2]]);
     check(vec![vec![2], vec![1, 3], vec![2, 4], vec![3]]); // A line
 }
+
+#[test]
+fn more_edges() {
+    check(vec![vec![2, 3, 4], vec![1], vec![1], vec![1]]); // All connected to the first one
+}
+
+#[test]
+fn biggest() {
+    // 100 nodes in one big circle, the most LeetCode allows
+    let node: Vec<Vec<i32>> = (0..100).map(|i| vec![(i + 99) % 100 + 1, (i + 1) % 100 + 1]).collect();
+    check(node);
+}

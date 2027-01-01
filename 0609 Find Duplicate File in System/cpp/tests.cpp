@@ -27,5 +27,18 @@ int main() {
     assert((sorted(run({"root 1.txt(a) 2.txt(b)"})) == sorted(std::vector<std::vector<std::string>>{}))); // No matches
     assert((sorted(run({"root 1.txt(same) 2.txt(same)"})) == sorted(std::vector<std::vector<std::string>>{{"root/1.txt", "root/2.txt"}}))); // Both in one folder
 
+    assert((sorted(run({"a x.txt(1)", "b x.txt(2)"})) == sorted(std::vector<std::vector<std::string>>{}))); // The same name, but different contents
+    assert((sorted(run({"a x.txt(1)", "b y.txt(1)", "c z.txt(1)"})) == sorted(std::vector<std::vector<std::string>>{{"a/x.txt", "b/y.txt", "c/z.txt"}}))); // Three matches
+    assert((sorted(run({"a x.txt(1) y.txt(2)", "b z.txt(2) w.txt(3)"})) == sorted(std::vector<std::vector<std::string>>{{"a/y.txt", "b/z.txt"}}))); // Only one of them has a match
+
+    { // Biggest
+        // 20,000 folders, the most LeetCode allows. Every file has one match
+        std::vector<std::string> paths;
+        for (int i = 0; i < 20000; ++i) paths.push_back("d" + std::to_string(i) + " f.txt(c" + std::to_string(i % 10000) + ")");
+        std::vector<std::vector<std::string>> expected;
+        for (int i = 0; i < 10000; ++i) expected.push_back({"d" + std::to_string(i) + "/f.txt", "d" + std::to_string(i + 10000) + "/f.txt"});
+        assert((sorted(run(paths)) == sorted(expected)));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

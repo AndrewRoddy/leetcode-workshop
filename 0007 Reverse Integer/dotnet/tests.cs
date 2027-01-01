@@ -28,4 +28,16 @@ public class Tests
         Assert.Equal(0, test.Reverse(int.MaxValue));
         Assert.Equal(0, test.Reverse(int.MinValue));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(-1, test.Reverse(-10));
+        Assert.Equal(0, test.Reverse(1000000003)); // 3000000001 is too big
+        Assert.Equal(2147483641, test.Reverse(1463847412)); // Just fits
+        Assert.Equal(-2147483641, test.Reverse(-1463847412));
+        Assert.Equal(0, test.Reverse(-1563847412));
+        Assert.Equal(9, test.Reverse(900000));
+    }
 }

@@ -20,4 +20,15 @@ public class Tests
         Assert.Equal("", test.RemoveDuplicates("abccba"));
         Assert.Equal("abc", test.RemoveDuplicates("abc"));
     }
+
+    [Fact]
+    public void Biggest()
+    {
+        // About 100,000 letters, the most LeetCode allows. Everything between z and y cancels out from the middle
+        // Starting over after every removal takes billions of steps
+        var test = new Solution();
+        string first = string.Concat(Enumerable.Repeat("ab", 24999));
+        string second = string.Concat(Enumerable.Repeat("ba", 24999));
+        Assert.Equal("zy", test.RemoveDuplicates("z" + first + second + "y"));
+    }
 }

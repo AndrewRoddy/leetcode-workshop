@@ -28,5 +28,13 @@ int main() {
     assert((sorted(run({7, 3, 2}, 7)) == sorted(std::vector<std::vector<int>>{{2, 2, 3}, {7}}))); // The candidates aren't always sorted
     assert((sorted(run({4, 6}, 9)) == sorted(std::vector<std::vector<int>>{})));
 
+    assert((sorted(run({8, 7, 4, 3}, 11)) == sorted(std::vector<std::vector<int>>{{3, 4, 4}, {3, 8}, {4, 7}})));
+    assert((sorted(run({2, 4}, 8)) == sorted(std::vector<std::vector<int>>{{2, 2, 2, 2}, {2, 2, 4}, {4, 4}})));
+    assert((sorted(run({40}, 40)) == sorted(std::vector<std::vector<int>>{{40}})));
+    assert((sorted(run({3, 5, 8}, 11)) == sorted(std::vector<std::vector<int>>{{3, 3, 5}, {3, 8}})));
+
+    // The only answer uses the 2 twenty times
+    assert((sorted(run({2, 39}, 40)) == sorted(std::vector<std::vector<int>>{{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}})));
+
     std::cout << "All tests passed!" << std::endl;
 }

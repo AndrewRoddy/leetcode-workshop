@@ -16,3 +16,8 @@ test("edges", () => {
     assert.ok(isClose(nthPersonGetsNthSeat(3), 0.5));
     assert.ok(isClose(nthPersonGetsNthSeat(100000), 0.5));
 });
+
+test("more edges", () => {
+    assert.ok(isClose(nthPersonGetsNthSeat(10), 0.5));
+    assert.ok(isClose(nthPersonGetsNthSeat(99999), 0.5));
+});

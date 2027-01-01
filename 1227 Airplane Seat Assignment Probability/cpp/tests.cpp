@@ -18,5 +18,8 @@ int main() {
     assert(isClose(test.nthPersonGetsNthSeat(3), 0.5));
     assert(isClose(test.nthPersonGetsNthSeat(100000), 0.5));
 
+    assert(isClose(test.nthPersonGetsNthSeat(10), 0.5));
+    assert(isClose(test.nthPersonGetsNthSeat(99999), 0.5));
+
     std::cout << "All tests passed!" << std::endl;
 }

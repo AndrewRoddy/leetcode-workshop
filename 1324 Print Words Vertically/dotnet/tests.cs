@@ -19,4 +19,13 @@ public class Tests
         Assert.Equal(new string[] { "H", "E", "L", "L", "O" }, test.PrintVertically("HELLO"));
         Assert.Equal(new string[] { "ABD", " CE", "  F" }, test.PrintVertically("A BC DEF"));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(new string[] { "ACD", "B E", "  F" }, test.PrintVertically("AB C DEF"));
+        Assert.Equal(new string[] { "AD", "B", "C" }, test.PrintVertically("ABC D")); // No spaces at the end
+        Assert.Equal(new string[] { "ABC" }, test.PrintVertically("A B C"));
+    }
 }

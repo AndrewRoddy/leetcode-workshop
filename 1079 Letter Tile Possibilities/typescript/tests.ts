@@ -14,3 +14,9 @@ test("edges", () => {
     assert.equal(numTilePossibilities("AAAAAAA"), 7);
     assert.equal(numTilePossibilities("ABCDEFG"), 13699); // All different
 });
+
+test("more edges", () => {
+    assert.equal(numTilePossibilities("AABB"), 18);
+    assert.equal(numTilePossibilities("ABC"), 15);
+    assert.equal(numTilePossibilities("AAABBBC"), 447);
+});

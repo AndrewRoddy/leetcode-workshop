@@ -19,5 +19,16 @@ int main() {
     assert((run({{'M', 'E'}, {'E', 'M'}}, {0, 1}) == std::vector<std::vector<char>>{{'M', '2'}, {'E', 'M'}})); // Next to a mine, so nothing else is revealed
     assert((run({{'M', 'M', 'M'}, {'M', 'E', 'M'}, {'M', 'M', 'M'}}, {1, 1}) == std::vector<std::vector<char>>{{'M', 'M', 'M'}, {'M', '8', 'M'}, {'M', 'M', 'M'}}));
 
+    assert((run({{'E', 'E', 'E'}, {'E', 'E', 'E'}, {'E', 'E', 'M'}}, {0, 0}) == std::vector<std::vector<char>>{{'B', 'B', 'B'}, {'B', '1', '1'}, {'B', '1', 'M'}})); // A mine on the corner counts
+    assert((run({{'E', 'M', 'E'}}, {0, 0}) == std::vector<std::vector<char>>{{'1', 'M', 'E'}}));
+    assert((run({{'E', 'E', 'M', 'E', 'E'}}, {0, 0}) == std::vector<std::vector<char>>{{'B', '1', 'M', 'E', 'E'}})); // Can't get past the mine
+
+    { // Biggest
+        // 50 by 50, the most LeetCode allows. No mines, so everything is revealed
+        std::vector<std::vector<char>> board(50, std::vector<char>(50, 'E'));
+        std::vector<std::vector<char>> expected(50, std::vector<char>(50, 'B'));
+        assert((run(board, {25, 25}) == expected));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

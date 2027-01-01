@@ -16,5 +16,9 @@ int main() {
     assert((test.printVertically("HELLO") == std::vector<std::string>{"H", "E", "L", "L", "O"}));
     assert((test.printVertically("A BC DEF") == std::vector<std::string>{"ABD", " CE", "  F"}));
 
+    assert((test.printVertically("AB C DEF") == std::vector<std::string>{"ACD", "B E", "  F"}));
+    assert((test.printVertically("ABC D") == std::vector<std::string>{"AD", "B", "C"})); // No spaces at the end
+    assert((test.printVertically("A B C") == std::vector<std::string>{"ABC"}));
+
     std::cout << "All tests passed!" << std::endl;
 }

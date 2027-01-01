@@ -19,3 +19,15 @@ def test_long_chain():
     for i in range(2, 301):
         chain = Node(i, [chain])
     assert Solution().maxDepth(chain) == 300
+
+
+def test_deepest_on_the_right():
+    test = Solution()
+    # The deepest one isn't under the first child
+    assert test.maxDepth(Node(1, [Node(2), Node(3), Node(4, [Node(5, [Node(6)])])])) == 4
+
+
+def test_widest():
+    test = Solution()
+    # 10,000 nodes, the most LeetCode allows. All but the first are on one level
+    assert test.maxDepth(Node(1, [Node(i) for i in range(9999)])) == 2

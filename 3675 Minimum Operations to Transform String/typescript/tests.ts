@@ -14,3 +14,15 @@ test("edges", () => {
     assert.equal(minOperations("zab"), 25); // Smallest letter isn't first
     assert.equal(minOperations("abcz"), 25);
 });
+
+test("more edges", () => {
+    assert.equal(minOperations("az"), 1);
+    assert.equal(minOperations("mz"), 14);
+    assert.equal(minOperations("zzzzb"), 25); // Smallest letter at the end
+});
+
+test("biggest", () => {
+    // 500,000 letters, the most LeetCode allows. Only the last one isn't an a
+    const s = "a".repeat(499999) + "b";
+    assert.equal(minOperations(s), 25);
+});

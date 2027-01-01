@@ -20,4 +20,14 @@ public class Tests
         Assert.Equal(2, test.MaximumScore(100, 1, 1));
         Assert.Equal(150000, test.MaximumScore(100000, 100000, 100000));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(8, test.MaximumScore(3, 5, 9));
+        Assert.Equal(5, test.MaximumScore(5, 5, 1));
+        Assert.Equal(4, test.MaximumScore(3, 3, 2));
+        Assert.Equal(100000, test.MaximumScore(100000, 99999, 1));
+    }
 }

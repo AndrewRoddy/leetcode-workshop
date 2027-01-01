@@ -18,3 +18,12 @@ fn edges() {
     assert_eq!(Solution::longest_common_prefix(strings(&["same", "same", "same"])), "same");
     assert_eq!(Solution::longest_common_prefix(strings(&["cir", "car"])), "c");
 }
+
+#[test]
+fn more_edges() {
+    assert_eq!(Solution::longest_common_prefix(strings(&["xab", "yab"])), ""); // They share an end, not a start
+    assert_eq!(Solution::longest_common_prefix(strings(&["abcd", "ab", "abce"])), "ab");
+    assert_eq!(Solution::longest_common_prefix(strings(&["abab", "aba", "abc"])), "ab");
+    assert_eq!(Solution::longest_common_prefix(strings(&["flower", "flower", "flowed"])), "flowe");
+    assert_eq!(Solution::longest_common_prefix(strings(&["a", ""])), "");
+}

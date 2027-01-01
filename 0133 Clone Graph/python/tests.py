@@ -42,3 +42,13 @@ def test_edges():
     check([[2], [1]])
     check([[2, 3], [1, 3], [1, 2]])
     check([[2], [1, 3], [2, 4], [3]])  # A line
+
+
+def test_more_edges():
+    check([[2, 3, 4], [1], [1], [1]])  # All connected to the first one
+
+
+def test_biggest():
+    # 100 nodes in one big circle, the most LeetCode allows
+    node = [[(i + 99) % 100 + 1, (i + 1) % 100 + 1] for i in range(100)]
+    check(node)

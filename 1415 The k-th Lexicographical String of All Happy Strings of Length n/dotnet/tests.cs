@@ -20,4 +20,15 @@ public class Tests
         Assert.Equal("cb", test.GetHappyString(2, 6)); // The last one
         Assert.Equal("abacbabacb", test.GetHappyString(10, 100));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal("aba", test.GetHappyString(3, 1));
+        Assert.Equal("cbc", test.GetHappyString(3, 12)); // The last one
+        Assert.Equal("", test.GetHappyString(3, 13)); // Just past the last one
+        Assert.Equal("bab", test.GetHappyString(3, 5)); // The first one that starts with b
+        Assert.Equal("ababababab", test.GetHappyString(10, 1));
+    }
 }

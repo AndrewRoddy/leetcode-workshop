@@ -24,4 +24,21 @@ public class Tests
         Assert.Equal(new double[] { 1.0, -1.5 }, test.AverageOfLevels(Tree.Make([1, -1, -2])), IsClose);
         Assert.Equal(new double[] { 1.0, 2147483647.0 }, test.AverageOfLevels(Tree.Make([1, 2147483647, 2147483647])), IsClose); // The sum doesn't fit in 32 bits
     }
+
+    [Fact]
+    public void Big()
+    {
+        // A full tree with 13 levels and 8191 nodes, close to LeetCode's limit of 10000
+        // Each level goes from its first number to one less than double that, like 4 to 7
+        var test = new Solution();
+        var counting = Enumerable.Range(1, 8191).Select(i => (int?)i).ToArray();
+        var averages = Enumerable.Range(0, 13).Select(level => Math.Pow(2, level)).Select(first => (first + first * 2 - 1) / 2);
+        Assert.Equal(averages, test.AverageOfLevels(Tree.Make(counting)), IsClose);
+
+        // The biggest and smallest values allowed, which need more than 32 bits to add up
+        var biggest = Enumerable.Repeat((int?)int.MaxValue, 8191).ToArray();
+        var smallest = Enumerable.Repeat((int?)int.MinValue, 8191).ToArray();
+        Assert.Equal(Enumerable.Repeat(2147483647.0, 13), test.AverageOfLevels(Tree.Make(biggest)), IsClose);
+        Assert.Equal(Enumerable.Repeat(-2147483648.0, 13), test.AverageOfLevels(Tree.Make(smallest)), IsClose);
+    }
 }

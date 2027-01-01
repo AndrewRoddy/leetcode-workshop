@@ -24,4 +24,13 @@ public class Tests
         Assert.Equal(new double[] { -1.0, 0.25 }, test.CalcEquation([["a", "b"], ["c", "d"]], [2.0, 4.0], [["a", "d"], ["d", "c"]]), IsClose); // Two groups that never meet
         Assert.Equal(new double[] { 4.0, 0.25 }, test.CalcEquation([["a", "b"], ["c", "b"], ["c", "d"]], [2.0, 4.0, 8.0], [["a", "d"], ["d", "a"]]), IsClose);
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(new double[] { 16.0, 0.0625, 4.0 }, test.CalcEquation([["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"]], [2.0, 2.0, 2.0, 2.0], [["a", "e"], ["e", "a"], ["b", "d"]]), IsClose); // Four steps
+        Assert.Equal(new double[] { 1.0, -1.0 }, test.CalcEquation([["a", "b"]], [4.0], [["b", "b"], ["c", "c"]]), IsClose); // Only a known name divided by itself is 1
+        Assert.Equal(new double[] { 4.0, 0.25 }, test.CalcEquation([["a", "b"], ["a", "c"]], [2.0, 8.0], [["b", "c"], ["c", "b"]]), IsClose); // Has to go through a
+    }
 }

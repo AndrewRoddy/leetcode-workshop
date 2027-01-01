@@ -32,5 +32,26 @@ int main() {
         assert(trie.startsWith("dog") == true); // A whole word counts
     }
 
+    { // Middle of a word
+        Trie trie;
+        trie.insert("apple");
+        assert(trie.startsWith("pple") == false); // Has to be the start
+        assert(trie.search("pple") == false);
+        assert(trie.startsWith("apple") == true);
+        assert(trie.startsWith("apples") == false);
+        trie.insert("apple");
+        assert(trie.search("apple") == true);
+    }
+
+    { // Longest word
+        // 2000 letters, the most LeetCode allows
+        Trie trie;
+        trie.insert(std::string(2000, 'a'));
+        assert(trie.search(std::string(2000, 'a')) == true);
+        assert(trie.search(std::string(1999, 'a')) == false);
+        assert(trie.startsWith(std::string(1999, 'a')) == true);
+        assert(trie.startsWith(std::string(1999, 'a') + "b") == false);
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

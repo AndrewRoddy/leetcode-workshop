@@ -35,4 +35,29 @@ public class Tests
         Assert.False(trie.StartsWith("cart"));
         Assert.True(trie.StartsWith("dog")); // A whole word counts
     }
+
+    [Fact]
+    public void MiddleOfAWord()
+    {
+        var trie = new Trie();
+        trie.Insert("apple");
+        Assert.False(trie.StartsWith("pple")); // Has to be the start
+        Assert.False(trie.Search("pple"));
+        Assert.True(trie.StartsWith("apple"));
+        Assert.False(trie.StartsWith("apples"));
+        trie.Insert("apple");
+        Assert.True(trie.Search("apple"));
+    }
+
+    [Fact]
+    public void LongestWord()
+    {
+        // 2000 letters, the most LeetCode allows
+        var trie = new Trie();
+        trie.Insert(new string('a', 2000));
+        Assert.True(trie.Search(new string('a', 2000)));
+        Assert.False(trie.Search(new string('a', 1999)));
+        Assert.True(trie.StartsWith(new string('a', 1999)));
+        Assert.False(trie.StartsWith(new string('a', 1999) + "b"));
+    }
 }

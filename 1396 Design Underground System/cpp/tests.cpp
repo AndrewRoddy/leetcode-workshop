@@ -44,5 +44,24 @@ int main() {
         assert(isClose(system.getAverageTime("B", "A"), 20.0));
     }
 
+    { // Similar names
+        // Both pairs look the same when joined together
+        UndergroundSystem system;
+        system.checkIn(1, "ab", 1);
+        system.checkIn(2, "a", 1);
+        system.checkOut(1, "c", 11);
+        system.checkOut(2, "bc", 21);
+        assert(isClose(system.getAverageTime("ab", "c"), 10.0));
+        assert(isClose(system.getAverageTime("a", "bc"), 20.0));
+    }
+
+    { // Many people
+        // 5000 people who are all inside at the same time. Trips take 10001 to 15000
+        UndergroundSystem system;
+        for (int i = 1; i <= 5000; ++i) system.checkIn(i, "A", i);
+        for (int i = 1; i <= 5000; ++i) system.checkOut(i, "B", 10000 + 2 * i);
+        assert(isClose(system.getAverageTime("A", "B"), 12500.5));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

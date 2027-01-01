@@ -55,5 +55,14 @@ int main() {
     assert(isValid({{2, 3}, {1, 3}, {1, 2}}));
     assert(isValid({{2}, {1, 3}, {2, 4}, {3}})); // A line
 
+    assert(isValid({{2, 3, 4}, {1}, {1}, {1}})); // All connected to the first one
+
+    { // Biggest
+        // 100 nodes in one big circle, the most LeetCode allows
+        std::vector<std::vector<int>> node;
+        for (int i = 0; i < 100; ++i) node.push_back({(i + 99) % 100 + 1, (i + 1) % 100 + 1});
+        assert(isValid(node));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

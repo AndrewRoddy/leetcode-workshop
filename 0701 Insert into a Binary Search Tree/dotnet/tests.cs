@@ -30,4 +30,24 @@ public class Tests
         Assert.True(IsValid(test.InsertIntoBST(Tree.Make([5, 3, 8]), -4), [-4, 3, 5, 8])); // New smallest
         Assert.True(IsValid(test.InsertIntoBST(Tree.Make([5, 3, 8]), 100), [3, 5, 8, 100])); // New largest
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.True(IsValid(test.InsertIntoBST(Tree.Make([5, 3, 8, 2, 4, 7, 9]), 6), [2, 3, 4, 5, 6, 7, 8, 9]));
+        Assert.True(IsValid(test.InsertIntoBST(Tree.Make([100, 50]), 75), [50, 75, 100]));
+    }
+
+    [Fact]
+    public void LongChain()
+    {
+        var test = new Solution();
+        // Every even number, so 999 goes in the middle
+        var valuesList = new List<int?> { 0 };
+        for (int i = 1; i < 1000; i++) valuesList.AddRange([null, i * 2]);
+        int?[] values = valuesList.ToArray();
+        int[] expected = Enumerable.Range(0, 1001).Select(i => i < 500 ? i * 2 : i == 500 ? 999 : i * 2 - 2).ToArray();
+        Assert.True(IsValid(test.InsertIntoBST(Tree.Make(values), 999), expected));
+    }
 }

@@ -19,5 +19,22 @@ int main() {
     assert(run({{1, 2, 3}}, {3, 2, 1}) == false);
     assert(run({{5, 1, 9}, {1, 5, 1}, {1, 1, 5}}, {5, 5, 5}) == false); // The only 5 in front comes with a 9
 
+    assert(run({{1, 1, 1}, {5, 1, 1}, {1, 5, 1}}, {5, 5, 1}) == true);
+    assert(run({{3, 5, 1}, {10, 5, 7}}, {3, 5, 7}) == false); // The only 7 comes with a 10
+    assert(run({{2, 2, 2}}, {1, 1, 1}) == false);
+
+    { // Biggest
+        // 100,000 triplets, the most LeetCode allows
+        std::vector<std::vector<int>> triplets;
+        for (int i = 0; i < 100000; ++i) triplets.push_back({1, 1, i % 999 + 1});
+        assert(run(triplets, {1, 1, 999}) == true);
+    }
+
+    { // Biggest no match
+        std::vector<std::vector<int>> triplets;
+        for (int i = 0; i < 100000; ++i) triplets.push_back({1, 1, i % 999 + 1});
+        assert(run(triplets, {2, 1, 999}) == false);
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

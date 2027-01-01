@@ -31,4 +31,25 @@ public class Tests
         Assert.True(bank.Withdraw(1, 2000000000000));
         Assert.False(bank.Withdraw(1, 1));
     }
+
+    [Fact]
+    public void SameAccount()
+    {
+        var bank = new Bank([10, 100]);
+        Assert.True(bank.Transfer(1, 1, 10)); // To itself, so nothing changes
+        Assert.False(bank.Withdraw(1, 11));
+        Assert.True(bank.Withdraw(1, 10));
+        Assert.False(bank.Transfer(1, 1, 1)); // Empty now
+    }
+
+    [Fact]
+    public void MissingAccounts()
+    {
+        var bank = new Bank([10, 100]);
+        Assert.False(bank.Deposit(3, 5)); // Just past the last account
+        Assert.False(bank.Transfer(3, 1, 0));
+        Assert.False(bank.Transfer(1, 2, 11));
+        Assert.False(bank.Withdraw(2, 101)); // The failed transfer didn't add anything
+        Assert.True(bank.Withdraw(2, 100)); // The last account
+    }
 }

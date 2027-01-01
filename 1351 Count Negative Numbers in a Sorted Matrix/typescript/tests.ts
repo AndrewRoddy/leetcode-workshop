@@ -14,3 +14,10 @@ test("edges", () => {
     assert.equal(countNegatives([[2], [-1], [-1]]), 2); // One column
     assert.equal(countNegatives([[-1, -2], [-3, -4]]), 4);
 });
+
+test("biggest", () => {
+    // 100 by 100, the most LeetCode allows. Row 0 has no negatives, row 1 has one, and so on
+    const grid = Array.from({ length: 100 }, (_, row) => Array.from({ length: 100 }, (_, column) => 99 - row - column));
+    assert.equal(countNegatives(grid), 4950);
+    assert.equal(countNegatives(Array.from({ length: 100 }, () => Array(100).fill(-100))), 10000);
+});

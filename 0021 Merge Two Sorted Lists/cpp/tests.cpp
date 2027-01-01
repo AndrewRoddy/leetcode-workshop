@@ -16,5 +16,19 @@ int main() {
     assert((listValues(test.mergeTwoLists(makeList({4, 5}), makeList({-3, 1}))) == std::vector<int>{-3, 1, 4, 5}));
     assert((listValues(test.mergeTwoLists(makeList({2, 2}), makeList({2}))) == std::vector<int>{2, 2, 2}));
 
+    assert((listValues(test.mergeTwoLists(makeList({-5}), makeList({1, 2, 4}))) == std::vector<int>{-5, 1, 2, 4}));
+    assert((listValues(test.mergeTwoLists(makeList({1, 1, 5}), makeList({2, 3}))) == std::vector<int>{1, 1, 2, 3, 5}));
+
+    { // Biggest
+        // 50 nodes each, the most LeetCode allows. They take turns
+        std::vector<int> values1;
+        for (int i = 0; i < 50; ++i) values1.push_back(i * 2 - 50);
+        std::vector<int> values2;
+        for (int i = 0; i < 50; ++i) values2.push_back(i * 2 - 49);
+        std::vector<int> expected;
+        for (int i = 0; i < 100; ++i) expected.push_back(i - 50);
+        assert((listValues(test.mergeTwoLists(makeList(values1), makeList(values2))) == expected));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

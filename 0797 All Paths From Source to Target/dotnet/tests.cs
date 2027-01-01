@@ -24,4 +24,13 @@ public class Tests
         Assert.Equal(Sorted(new int[][] { }), Sorted(test.AllPathsSourceTarget([[1], [], []]))); // Can't reach the end
         Assert.Equal(Sorted(new int[][] { [0, 1, 2, 3], [0, 2, 3], [0, 3] }), Sorted(test.AllPathsSourceTarget([[1, 2, 3], [2], [3], []])));
     }
+
+    [Fact]
+    public void MoreEdges()
+    {
+        var test = new Solution();
+        Assert.Equal(Sorted(new int[][] { [0, 2] }), Sorted(test.AllPathsSourceTarget([[2], [], [1]]))); // The path ends at 2, even though 2 leads to 1
+        Assert.Equal(Sorted(new int[][] { [0, 2] }), Sorted(test.AllPathsSourceTarget([[2], [2], []])));
+        Assert.Equal(Sorted(new int[][] { [0, 1, 3, 4], [0, 2, 3, 4] }), Sorted(test.AllPathsSourceTarget([[1, 2], [3], [3], [4], []])));
+    }
 }

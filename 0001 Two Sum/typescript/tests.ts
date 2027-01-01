@@ -21,3 +21,14 @@ test("negatives and zeros", () => {
     assert.ok(isValid([-1, -2, -3, -4, -5], -8));
     assert.ok(isValid([0, 4, 3, 0], 0));
 });
+
+test("more edges", () => {
+    assert.ok(isValid([1000000000, 3, -1000000000, 5], 0));
+    assert.ok(isValid([5, 1, 2, 5], 10)); // The same number at both ends
+});
+
+test("biggest", () => {
+    // 10,000 numbers, the most LeetCode allows. Only the last two work
+    const nums = Array.from({ length: 10000 }, (_, i) => i * 2);
+    assert.ok(isValid(nums, 39994));
+});

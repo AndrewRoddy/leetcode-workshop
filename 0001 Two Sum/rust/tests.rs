@@ -24,3 +24,16 @@ fn negatives_and_zeros() {
     assert!(is_valid(vec![-1, -2, -3, -4, -5], -8));
     assert!(is_valid(vec![0, 4, 3, 0], 0));
 }
+
+#[test]
+fn more_edges() {
+    assert!(is_valid(vec![1000000000, 3, -1000000000, 5], 0));
+    assert!(is_valid(vec![5, 1, 2, 5], 10)); // The same number at both ends
+}
+
+#[test]
+fn biggest() {
+    // 10,000 numbers, the most LeetCode allows. Only the last two work
+    let nums: Vec<i32> = (0..10000).map(|i| i * 2).collect();
+    assert!(is_valid(nums, 39994));
+}

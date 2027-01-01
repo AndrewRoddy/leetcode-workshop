@@ -41,3 +41,28 @@ fn both_directions() {
     assert!(is_close(system.get_average_time("A".to_string(), "B".to_string()), 10.0));
     assert!(is_close(system.get_average_time("B".to_string(), "A".to_string()), 20.0));
 }
+
+#[test]
+fn similar_names() {
+    // Both pairs look the same when joined together
+    let mut system = UndergroundSystem::new();
+    system.check_in(1, "ab".to_string(), 1);
+    system.check_in(2, "a".to_string(), 1);
+    system.check_out(1, "c".to_string(), 11);
+    system.check_out(2, "bc".to_string(), 21);
+    assert!(is_close(system.get_average_time("ab".to_string(), "c".to_string()), 10.0));
+    assert!(is_close(system.get_average_time("a".to_string(), "bc".to_string()), 20.0));
+}
+
+#[test]
+fn many_people() {
+    // 5000 people who are all inside at the same time. Trips take 10001 to 15000
+    let mut system = UndergroundSystem::new();
+    for i in 1..=5000 {
+        system.check_in(i, "A".to_string(), i);
+    }
+    for i in 1..=5000 {
+        system.check_out(i, "B".to_string(), 10000 + 2 * i);
+    }
+    assert!(is_close(system.get_average_time("A".to_string(), "B".to_string()), 12500.5));
+}

@@ -17,5 +17,15 @@ int main() {
     assert(isValid({-1, -2, -3, -4, -5}, -8));
     assert(isValid({0, 4, 3, 0}, 0));
 
+    assert(isValid({1000000000, 3, -1000000000, 5}, 0));
+    assert(isValid({5, 1, 2, 5}, 10)); // The same number at both ends
+
+    { // Biggest
+        // 10,000 numbers, the most LeetCode allows. Only the last two work
+        std::vector<int> nums;
+        for (int i = 0; i < 10000; ++i) nums.push_back(i * 2);
+        assert(isValid(nums, 39994));
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }

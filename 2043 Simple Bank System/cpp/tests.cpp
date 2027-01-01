@@ -32,5 +32,24 @@ int main() {
         assert(bank.withdraw(1, 1) == false);
     }
 
+    { // Same account
+        std::vector<long long> balance = {10, 100};
+        Bank bank(balance);
+        assert(bank.transfer(1, 1, 10) == true); // To itself, so nothing changes
+        assert(bank.withdraw(1, 11) == false);
+        assert(bank.withdraw(1, 10) == true);
+        assert(bank.transfer(1, 1, 1) == false); // Empty now
+    }
+
+    { // Missing accounts
+        std::vector<long long> balance = {10, 100};
+        Bank bank(balance);
+        assert(bank.deposit(3, 5) == false); // Just past the last account
+        assert(bank.transfer(3, 1, 0) == false);
+        assert(bank.transfer(1, 2, 11) == false);
+        assert(bank.withdraw(2, 101) == false); // The failed transfer didn't add anything
+        assert(bank.withdraw(2, 100) == true); // The last account
+    }
+
     std::cout << "All tests passed!" << std::endl;
 }
